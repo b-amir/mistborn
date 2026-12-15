@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="44%" r="68%">
+      <stop offset="0%" stop-color="#381b15"/>
+      <stop offset="54%" stop-color="#171210"/>
+      <stop offset="100%" stop-color="#0a0908"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3db9c"/>
+      <stop offset="45%" stop-color="#c9a86a"/>
+      <stop offset="75%" stop-color="#ead19a"/>
+      <stop offset="100%" stop-color="#8b6f43"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="42%" cy="36%" r="66%">
+      <stop offset="0%" stop-color="#ffd594"/>
+      <stop offset="52%" stop-color="#d47346"/>
+      <stop offset="100%" stop-color="#8b2f24"/>
+    </radialGradient>
+    <radialGradient id="sky" cx="50%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#5d2b1d"/>
+      <stop offset="60%" stop-color="#221717"/>
+      <stop offset="100%" stop-color="#100d0d"/>
+    </radialGradient>
+    <clipPath id="orb">
+      <circle cx="256" cy="256" r="126"/>
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- Scaled inside inner 76% safe zone so adaptive masks never clip -->
+  <circle cx="256" cy="256" r="160" fill="none" stroke="url(#brass)" stroke-width="3.5" stroke-opacity=".74"/>
+  <circle cx="256" cy="256" r="147" fill="none" stroke="#c9a86a" stroke-width="5.6" stroke-dasharray="2.8 12.8" stroke-opacity=".55"/>
+  <path d="M256 76l9 18-9 16-9-16zM256 436l9-18-9-16-9 16zM76 256l18-9 16 9-16 9zM436 256l-18-9-16 9 16 9z" fill="#e9d0a0" opacity=".92"/>
+
+  <g clip-path="url(#orb)">
+    <circle cx="256" cy="256" r="126" fill="url(#sky)"/>
+    <circle cx="258" cy="197" r="54" fill="none" stroke="#d88056" stroke-opacity=".35" stroke-width="2"/>
+    <circle cx="258" cy="197" r="42" fill="url(#sun)" stroke="#ffd69c" stroke-opacity=".6" stroke-width="2"/>
+    <path d="M124 215c50-16 100-24 162-27 40-2 75 2 104 9" fill="none" stroke="#c0885c" stroke-opacity=".28" stroke-width="2.6"/>
+    <path d="M120 310l32-11v-22l14 14 16-11v-25l11-16 11 16v27l18-7 14 9v-34l11-9 9-54 9 54 11 9v34l16-9 11-32 9-64 9 64 11 32 16 9v-36l11-9 9-36 9 36 11 9v34l20-16 14 11v-25l11-14 11 14v32l22 6v86H120z" fill="#130f12" stroke="#c99c72" stroke-width="2.6" stroke-opacity=".75" stroke-linejoin="round"/>
+    <path d="M120 351l40-16 29-20 22 9 32-27 29 20v22l32-9 32 11 40-20 22 16v58H120z" fill="#0b090a" stroke="#7c6043" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M256 227v16M211 267v11M304 258v11M238 321v11M281 315v11" stroke="#e29a58" stroke-width="4.8" stroke-linecap="round"/>
+  </g>
+
+  <circle cx="256" cy="256" r="127" fill="none" stroke="url(#brass)" stroke-width="5.5"/>
+  <path d="M256 378l8 10-8 10-8-10z" fill="#ead19a"/>
+</svg>
