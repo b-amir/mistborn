@@ -2105,11 +2105,27 @@ a.desk-result-card:hover{border-color:rgba(201,168,106,.45);background:rgba(201,
   <div class="wrap tbar-inner">
   <nav class="tbar-links" aria-label="Sections">
     <a class="tbar-brand" href="#top" aria-label="Mistborn overview">
-      <svg viewBox="0 0 28 28" width="28" height="28" fill="none" aria-hidden="true" focusable="false">
-        <path d="m14 1 13 13-13 13L1 14Z" stroke="currentColor" stroke-opacity=".55"/>
-        <path d="m14 5 9 9-9 9-9-9Z" stroke="currentColor" stroke-opacity=".36"/>
-        <circle cx="14" cy="11" r="3" fill="#d88056"/>
-        <path d="M8 17h12m-11 0v-3l2-2 2 2v3m2 0v-4l2-4 2 4v4" stroke="currentColor" stroke-linejoin="round"/>
+      <svg viewBox="-116 -116 232 232" width="28" height="28" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="navMintGold" x2=".3" y2="1">
+            <stop stop-color="#ffe8ae"/><stop offset=".48" stop-color="#d8a85f"/>
+            <stop offset=".72" stop-color="#ffe6aa"/><stop offset="1" stop-color="#b68142"/>
+          </linearGradient>
+          <radialGradient id="navMintSun" cy=".28" r=".75">
+            <stop stop-color="#ffb060"/><stop offset=".5" stop-color="#ec6535"/><stop offset="1" stop-color="#92271c"/>
+          </radialGradient>
+        </defs>
+        <circle cy="-76" r="32" fill="url(#navMintSun)" stroke="#ffb56e" stroke-width="3"/>
+        <path d="M0 19L57 -95Q68 -73 96 -63L79 -49V49L99 63Q72 74 59 96L34 63 48 48V-5L0 106 -48 -5V48L-34 63 -59 96Q-72 74 -99 63L-79 49V-49L-96 -63Q-68 -73 -57 -95Z" fill="url(#navMintGold)"/>
+        <g id="navMintFacet">
+          <path d="M0 19L57 -95 63 -61 0 56Z" fill="#ffebbb"/>
+          <path d="M0 56L63 -61 48 -5 0 106Z" fill="#996332"/>
+          <path d="M63 -61L96 -63 79 -49V49L99 63 63 61Z" fill="#94602d"/>
+          <path d="M63 61L99 63Q72 74 59 96Z" fill="#754823"/>
+        </g>
+        <use href="#navMintFacet" transform="scale(-1 1)"/>
+        <path d="M0 -68L13 -42 0 -16 -13 -42Z" fill="#fff2be" stroke="#35180d" stroke-width="4"/>
+        <path d="M0 -64L11 -42 0 -20Z" fill="#c28842"/>
       </svg>
       <span>Mistborn</span>
     </a>
