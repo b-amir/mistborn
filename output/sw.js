@@ -1,4 +1,4 @@
-const CACHE_NAME = "mistborn-companion-v1";
+const CACHE_NAME = "mistborn-companion-v2";
 const ASSETS = [
   "./",
   "./index.html",

@@ -479,36 +479,10 @@ section{scroll-margin-top:90px}
 .g-item:focus-visible{outline:none}
 
 /* ---------------- credits ---------------- */
-.credits{margin-top:clamp(68px,9vw,124px)}
-.cred-details{margin-top:26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line-soft)}
-.cred-details>summary{
-  list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;
-  padding:18px 2px;font:500 12px/1.5 var(--serif-text);letter-spacing:.16em;
-  text-transform:uppercase;color:var(--gold-soft);
-}
-.cred-details>summary::-webkit-details-marker{display:none}
-.cred-details>summary::before{
-  content:"";flex:0 0 auto;width:6px;height:6px;border:1px solid rgba(201,168,106,.6);
-  transform:rotate(45deg);transition:background .2s var(--ease);
-}
-.cred-details[open]>summary::before{background:rgba(201,168,106,.7)}
-.cred-details>summary:hover{color:var(--gold)}
-.cred-details>summary .hint{margin-left:auto;font:italic 400 12px/1.5 var(--serif-display);
-  letter-spacing:0;text-transform:none;color:var(--faint)}
-.cred-details[open]>summary .hint{display:none}
-.cred-body{padding:2px 0 22px}
-.cred-body>p:first-child{color:var(--muted);max-width:74ch}
-.cred-body .cred-grid{margin-top:22px}
-.cred-type{margin-top:24px;font-size:13px;line-height:1.7;color:var(--faint);max-width:74ch}
-.credits h2{font-size:var(--t-head);line-height:1.02;margin-bottom:22px}
-.credits>p{color:var(--muted);font-size:16px;max-width:74ch}
-.cred-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:18px clamp(24px,4vw,48px);margin-top:clamp(28px,4vw,40px)}
-.cred{font:400 13.5px/1.6 var(--serif-text);color:var(--muted);overflow-wrap:anywhere;min-width:0}
-.cred b{color:var(--ink-dim);font-weight:500}
-.cred a{color:var(--faint);text-decoration-color:rgba(201,168,106,.25)}
-.cred a:hover{color:var(--gold-soft)}
-.cred .lic{display:block;font-size:12.5px;color:var(--faint);margin-top:3px}
+.credits{margin-top:clamp(40px,6vw,72px)}
+.credits h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.1;margin-bottom:12px}
+.credits p{font-size:13px;line-height:1.65;color:var(--muted);max-width:74ch}
+.credits p + p{margin-top:8px}
 .corrections{margin-top:clamp(40px,5vw,60px);max-width:74ch;
   padding-top:clamp(26px,4vw,36px);border-top:1px solid var(--line-soft)}
 .corrections h3{font-size:clamp(1.5rem,1.3rem + .6vw,1.875rem);margin-bottom:14px}
@@ -640,8 +614,6 @@ section{scroll-margin-top:90px}
   .panorama-caption{padding:7px var(--gut) 0;font-size:10px;line-height:1.5}
   .g-tools{margin-top:18px;gap:12px}
   .g-grid{margin-top:16px}
-  .cred-details>summary{flex-wrap:wrap;gap:8px 10px;padding:16px 2px}
-  .cred-details>summary .hint{margin-left:0;flex:1 1 100%;font-size:10.5px}
   .g-index{margin-top:14px}
   .g-group{padding:12px 0 6px}
   .g-terms{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
@@ -657,7 +629,6 @@ section{scroll-margin-top:90px}
   }
   .chips::-webkit-scrollbar{display:none}
   .chips .chip{flex:0 0 auto;white-space:nowrap}
-  .cred-grid{grid-template-columns:1fr}
 
   /* compact single-row bar */
   .tbar{
@@ -862,19 +833,30 @@ section{scroll-margin-top:90px}
 @keyframes panelIn{from{opacity:0;transform:translateY(-10px) scaleY(.96)}to{opacity:1;transform:none}}
 @keyframes panelItem{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 
-/* ---------------- back to the top ---------------- */
-.to-top{
-  position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:65;
-  width:46px;height:46px;display:grid;place-items:center;padding:0;cursor:pointer;
+/* ---------------- bottom reader navigation ---------------- */
+.reader-nav{
+  position:fixed;right:calc(14px + env(safe-area-inset-right));
+  bottom:calc(16px + env(safe-area-inset-bottom));z-index:65;
+  display:flex;align-items:center;gap:8px;
+}
+.to-top,.desk-launch{
+  height:46px;display:grid;place-items:center;padding:0;cursor:pointer;
   border:1px solid rgba(201,168,106,.34);border-radius:50%;color:var(--gold);
   background:radial-gradient(120% 120% at 50% 0%,rgba(38,31,24,.92),rgba(14,12,10,.94));
   box-shadow:0 18px 34px -20px #000,inset 0 1px 0 rgba(233,208,160,.12);
-  opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;
-  transition:opacity .45s var(--ease-soft),transform .55s var(--ease-out),
-    border-color .3s,color .3s;
+  transition:border-color .3s,color .3s;
 }
-.to-top.on{opacity:1;transform:none;pointer-events:auto}
-.to-top:hover{color:var(--gold-soft);border-color:rgba(201,168,106,.6)}
+.to-top{width:46px;display:none}
+.to-top.on{display:grid}
+.desk-launch{
+  display:flex;gap:8px;padding-inline:14px;border-radius:999px;
+  font:600 13px/1 var(--serif-text);color:var(--ink);
+}
+.desk-launch svg,.desk-launch b{color:var(--gold)}
+.desk-launch b{font-size:11px}
+#desk-nav-badge:empty{display:none}
+.reader-nav button:hover{color:var(--gold-soft);border-color:rgba(201,168,106,.6)}
+.reader-nav button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 /* ---------------- glossary bottom sheet ---------------- */
 .m-grip{display:none}
@@ -1631,16 +1613,12 @@ html{scroll-behavior:smooth}
   .tbar-btn .tbar-menu-lines path{
     transition:transform 160ms var(--ease-out),opacity 125ms var(--ease-out);
   }
-  .to-top{transition:transform 180ms var(--ease-out),opacity 150ms var(--ease-out)}
   .sh-ctx.on{animation:ctxIn 180ms var(--ease-out) both}
   .sh.motion.on .sh-back{animation:backdrop-reveal 200ms var(--ease-out) both}
   .sh.motion.on .sh-panel{animation:shield-slide 240ms var(--ease-drawer) both}
 }
 @media (min-width:721px) and (prefers-reduced-motion:no-preference){
   .sh.motion.on .sh-panel{animation:shield-dialog 200ms var(--ease-out) both}
-}
-@media (prefers-reduced-motion:reduce){
-  .to-top{transform:none;transition:opacity 125ms var(--ease-out)}
 }
 @keyframes reader-reveal{from{opacity:.5;translate:0 7px}to{opacity:1;translate:none}}
 @keyframes reader-diamond{from{opacity:.45;transform:rotate(45deg) scale(.95)}to{opacity:1;transform:rotate(45deg) scale(1)}}
@@ -1689,16 +1667,34 @@ html{scroll-behavior:smooth}
 
 /* Reading desk and field reference */
 .hero-jump{justify-content:safe center}
-#desk-hero-badge:empty{display:none}
-#reading-desk,#allomancy-reference{
+#allomancy-reference{
   scroll-margin-top:calc(var(--toolbar-height) + env(safe-area-inset-top) + 16px);
 }
-.reading-desk{margin-block:clamp(28px,4.5vw,48px) clamp(38px,5.5vw,64px)}
+html:has(.reading-desk[open]){overflow-y:hidden}
+.reading-desk{
+  position:fixed;inset:auto 0 0;margin:0 auto;padding:0;
+  width:min(100%,1000px);max-width:none;max-height:88dvh;
+  overflow:hidden;
+  border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;
+  color:var(--ink);background:#100e0c;box-shadow:0 -24px 72px rgba(0,0,0,.45);
+}
+.reading-desk::backdrop{background:rgba(0,0,0,.68)}
 .reading-desk [hidden]{display:none !important}
-.reading-desk .orn-rule.wide{margin-top:clamp(28px,4vw,44px)}
+.desk-sheet-content{
+  max-height:88dvh;overflow:auto;overscroll-behavior:contain;
+  padding:clamp(18px,3vw,32px);padding-bottom:calc(clamp(18px,3vw,32px) + env(safe-area-inset-bottom));
+}
+.desk-chip-btn.desk-sheet-close{
+  position:absolute;z-index:1;top:8px;right:8px;min-width:44px;min-height:44px;
+  background:#1b1611;
+  font-size:20px;justify-content:center;
+}
+@media (prefers-reduced-motion:no-preference){
+  .reading-desk[open]{animation:shield-slide 240ms var(--ease-drawer) both}
+}
 .desk-head{
   display:flex;align-items:flex-end;justify-content:space-between;gap:14px 24px;
-  flex-wrap:wrap;margin-bottom:clamp(16px,2.4vw,24px);
+  flex-wrap:wrap;margin-bottom:clamp(16px,2.4vw,24px);padding-right:48px;
 }
 .desk-head-main{min-width:0;max-width:60ch}
 .desk-eyebrow{margin-bottom:8px;gap:9px}
@@ -2081,6 +2077,8 @@ html{scroll-behavior:smooth}
   .desk-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:520px){
+  .desk-head{padding-right:0}
+  .desk-eyebrow{padding-right:48px}
   .desk-fields{grid-template-columns:minmax(0,1fr)}
   .desk-format-row{grid-template-columns:minmax(0,1fr)}
   .desk-format-meta{grid-column:1}
@@ -2103,7 +2101,6 @@ html{scroll-behavior:smooth}
     <span>Mistborn</span>
   </a>
   <nav class="tbar-links" aria-label="Sections">
-    <a href="#reading-desk">Desk</a>
     <a href="#characters">Characters</a>
     <a href="#glossary">Glossary</a>
     <a href="#credits">Credits</a>
@@ -2134,7 +2131,6 @@ html{scroll-behavior:smooth}
   </div>
   <nav class="tbar-panel" id="tbarPanel" aria-label="Sections" aria-hidden="true" inert>
     <a href="#top">Overview</a>
-    <a href="#reading-desk">Reading desk</a>
     <a href="#characters">Characters</a>
     <a href="#glossary">Glossary</a>
     <a href="#credits">Credits</a>
@@ -2230,7 +2226,6 @@ html{scroll-behavior:smooth}
     </div>
   </div>
   <nav class="hero-jump" aria-label="Jump to a section">
-    <a href="#reading-desk">Reading desk<b id="desk-hero-badge"></b></a>
     <a href="#characters">Characters<b>53</b></a>
     <a href="#glossary">Glossary<b>67</b></a>
   </nav>
@@ -2243,127 +2238,6 @@ html{scroll-behavior:smooth}
 <div class="wrap">
 <p class="scope-note"><span class="scope-k">Spoiler-safe</span>Covers only <i>The Final Empire</i>. Entries follow first appearance, and each one opens when tapped.</p>
 </div>
-
-<section class="reading-desk wrap" id="reading-desk" aria-labelledby="desk-title">
-  <header class="desk-head">
-    <div class="desk-head-main">
-      <div class="eyebrow desk-eyebrow">
-        <svg width="20" height="20" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
-          <path d="m20 2 18 18-18 18L2 20Z" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
-          <path d="M13.5 11.5h13v18.5l-6.5-4.5-6.5 4.5V11.5Z" fill="#211a14" stroke="currentColor" stroke-width="1.4"/>
-          <path d="M17 15.5h6m-6 3.8h6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
-        <span>Field Ledger</span>
-      </div>
-      <h2 id="desk-title">Reading Desk</h2>
-      <p class="desk-sub">Keep your place across editions, refresh the last chapters, and look up names without spoiling ahead.</p>
-    </div>
-    <div class="desk-head-actions">
-      <button type="button" id="desk-shield-btn" class="desk-chip-btn" aria-haspopup="dialog">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 19 6v6.2c0 4.2-3 7-7 8.4-4-1.4-7-4.2-7-8.4V6Z"/></svg>
-        <span id="desk-shield-label">Shield · Full book</span>
-      </button>
-      <a class="desk-chip-btn" href="#allomancy-reference">Allomancy ref &#8595;</a>
-    </div>
-  </header>
-
-  <div class="desk-grid">
-    <section class="desk-panel desk-panel-mark" aria-labelledby="resume-title">
-      <span class="desk-kicker">Reading Place</span>
-      <h3 id="resume-title">Pick up where you left off</h3>
-      <div id="desk-place" class="desk-place"></div>
-
-      <form id="desk-bookmark" class="desk-form">
-        <div class="desk-fields">
-          <label for="desk-chapter">
-            <span class="desk-field-label">Chapter</span>
-            <span class="desk-select">
-              <select id="desk-chapter" name="chapter" required><option value="">Choose a chapter</option></select>
-              <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </label>
-          <div>
-            <span class="desk-field-label" id="desk-point-label">Reading point</span>
-            <input type="hidden" name="point" value="scene">
-            <div class="desk-seg" role="radiogroup" aria-labelledby="desk-point-label">
-              <button type="button" class="desk-seg-btn" data-point="scene" role="radio" aria-checked="true">In progress</button>
-              <button type="button" class="desk-seg-btn" data-point="finished" role="radio" aria-checked="false">Finished</button>
-            </div>
-          </div>
-        </div>
-
-        <label for="desk-scene">
-          <span class="desk-field-label">Scene marker <small>(optional)</small></span>
-          <input id="desk-scene" name="scene" maxlength="180" placeholder="e.g. Rooftop lesson with Kelsier, or ball at Keep Elariel">
-        </label>
-
-        <div class="desk-form-foot">
-          <button class="desk-btn-primary" type="submit">Save bookmark</button>
-          <label class="desk-sync-opt">
-            <input type="checkbox" id="desk-sync-shield" name="syncShield" checked>
-            <span>Sync Spoiler Shield to part</span>
-          </label>
-        </div>
-      </form>
-
-      <details id="desk-formats-drawer" class="desk-formats-drawer">
-        <summary>
-          <span>Edition positions</span>
-          <span id="desk-formats-hint" class="desk-hint">Ebook · Audiobook · GraphicAudio</span>
-        </summary>
-        <div class="desk-formats-body">
-          <p id="desk-formats-note" class="desk-note">Save a page, location, or timestamp for each edition against your bookmark.</p>
-          <form id="desk-formats-form" class="desk-formats-form">
-            <div id="desk-formats"></div>
-            <div class="desk-formats-foot">
-              <button type="submit" id="desk-formats-save" class="desk-btn-ghost">Save positions</button>
-            </div>
-          </form>
-        </div>
-      </details>
-
-      <output class="desk-status" id="desk-save-status" role="status"></output>
-    </section>
-
-    <div class="desk-stack">
-      <section class="desk-panel desk-panel-recap" aria-labelledby="recap-title">
-        <div class="desk-panel-head">
-          <div>
-            <span class="desk-kicker">Catch Up</span>
-            <h3 id="recap-title">30-second recap</h3>
-          </div>
-          <div id="desk-recap-controls" class="desk-recap-controls" hidden>
-            <div class="desk-mini-seg" role="group" aria-label="Recap scope">
-              <button type="button" data-recap-mode="recent" aria-pressed="true">Last 2</button>
-              <button type="button" data-recap-mode="part" aria-pressed="false">This part</button>
-            </div>
-            <div class="desk-step-btns" id="desk-recap-steps">
-              <button type="button" id="desk-recap-prev" class="desk-icon-btn" aria-label="Earlier chapters" title="Earlier chapters">&#8592;</button>
-              <button type="button" id="desk-recap-next" class="desk-icon-btn" aria-label="Later chapters" title="Later chapters">&#8594;</button>
-            </div>
-          </div>
-        </div>
-        <div id="desk-shield-banner" class="desk-shield-banner" hidden></div>
-        <div id="desk-recap" class="desk-recap" aria-live="polite"></div>
-      </section>
-
-      <section class="desk-panel desk-panel-lookup" aria-labelledby="lookup-title">
-        <span class="desk-kicker">Spoiler-Safe Index</span>
-        <h3 id="lookup-title">Who was that?</h3>
-        <label class="desk-lookup-label" for="desk-lookup">Name, nickname, role, or phonetic spelling</label>
-        <div class="desk-searchbox">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5" stroke="#c9a86a" stroke-width="1.25"/><path d="M10.6 10.6 14.5 14.5" stroke="#c9a86a" stroke-width="1.25"/></svg>
-          <input id="desk-lookup" type="search" autocomplete="off" placeholder="Try Kel, Say-zed, Valette, or soother…">
-          <button type="button" id="desk-lookup-clear" class="desk-clear-x" aria-label="Clear lookup" hidden>&#215;</button>
-        </div>
-        <div id="desk-lookup-chips" class="desk-chips" aria-label="Quick character lookups"></div>
-        <p id="desk-lookup-status" class="desk-note" role="status"></p>
-        <ul id="desk-lookup-results" class="desk-results"></ul>
-      </section>
-    </div>
-  </div>
-  <div class="orn-rule wide" aria-hidden="true"><span></span></div>
-</section>
 
 <div class="dir-block">
 <div class="controls" id="directory">
@@ -3593,7 +3467,7 @@ html{scroll-behavior:smooth}
       </div>
       <div class="allomancy-actions">
         <span id="desk-metals-count" class="desk-pill-stat"></span>
-        <a class="desk-chip-btn" href="#reading-desk">Reading desk &#8593;</a>
+        <button class="desk-chip-btn" type="button" data-open-desk aria-haspopup="dialog" aria-controls="reading-desk">Reading Desk</button>
       </div>
     </div>
     <div id="desk-metals" class="desk-metals"></div>
@@ -3639,53 +3513,17 @@ html{scroll-behavior:smooth}
   <p class="empty" id="gempty">No glossary entries match that search.</p>
 </section>
 
-<section class="credits" id="credits">
-  <div class="eyebrow">Acknowledgements</div>
-  <h2>Credits</h2>
-  <details class="cred-details">
-    <summary>Image credits, licences and notes <span class="hint">16 illustrated · 30 interpretive · 7 plates</span></summary>
-    <div class="cred-body">
-      <p>Character illustrations are reproduced from <a href="https://coppermind.net" target="_blank" rel="noopener">The Coppermind</a>, the 17th Shard wiki, where they are published under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>. They are shown here unaltered apart from resizing for display, in a free, non-commercial fan companion, with the artist and source credited below. Copyright in the artwork remains with each artist; <i>Mistborn</i> and its characters belong to Brandon Sanderson and Dragonsteel.</p>
-      <div class="cred-grid">
-<div class="cred"><b>Straff Venture</b> — Mistborn Adventure Game — House War illustration (artist not credited on source page).<br><a href="https://coppermind.net/wiki/File:House_War_-_Straff_Venture.png" target="_blank" rel="noopener">coppermind.net/wiki/File:House_War_-_Straff_Venture.png</a><span class="lic">CC BY-NC-ND 4.0</span></div>
-<div class="cred"><b>The Lord Ruler</b> — Nevena Jevtic.<br><a href="https://coppermind.net/wiki/File:The_Lord_Ruler_by_Nevena_Jevtic.jpg" target="_blank" rel="noopener">coppermind.net/wiki/File:The_Lord_Ruler_by_Nevena_Jevtic.jpg</a><span class="lic">CC BY-NC-ND 4.0</span></div>
-<div class="cred"><b>Kelsier</b> — Deandra Scicluna.<br><a href="https://coppermind.net/wiki/File:Kelsier_by_Deandra_Scicluna.jpg" target="_blank" rel="noopener">coppermind.net/wiki/File:Kelsier_by_Deandra_Scicluna.jpg</a><span class="lic">CC BY-NC-ND 4.0</span></div>
-<div class="cred"><b>Vin</b> — Miranda Meeks.<br><a href="https://coppermind.net/wiki/File:The_Ascendant_Warrior.jpg" target="_blank" rel="noopener">coppermind.net/wiki/File:The_Ascendant_Warrior.jpg</a><span class="lic">CC BY-NC-ND 4.0</span></div>
-<div class="cred"><b>Camon</b> — Egilde Art.<br><a href="https://coppermind.net/wiki/File:Camon_by_Egilde_Art.jpeg" target="_blank" rel="noopener">coppermind.net/wiki/File:Camon_by_Egilde_Art.jpeg</a><span class="lic">CC BY-NC-ND 4.0</span></div>
-<div class="cred"><b>Dockson (Dox)</b> — SiarexKH.<br><a href="https://coppermind.net/wiki/File:Dockson_by_SiarexKH.jpg" target="_blank" rel="noopener">coppermind.net/wiki/File:Dockson_by_SiarexKH.jpg</a><span class="lic">CC BY-NC-ND 4.0</span></div>
-<div class="cred"><b>Marsh</b> — Maria Dimova.<br><a href="https://coppermind.net/wiki/File:Marsh_by_Maria_Dimova.jpg" target="_blank" rel="noopener">coppermind.net/wiki/File:Marsh_by_Maria_Dimova.jpg</a><span class="lic">CC BY-NC-ND 4.0</span></div>
-<div class="cred"><b>Breeze</b> — Anemone Ink.<br><a href="https://coppermind.net/wiki/File:Breeze.jpg" target="_blank" rel="noopener">coppermind.net/wiki/File:Breeze.jpg</a><span class="lic">CC BY-NC-ND 4.0</span></div>
-<div class="cred"><b>Ham (Hammond)</b> — Egilde Art.<br><a href="https://coppermind.net/wiki/File:Ham_by_Egilde_Art.webp" target="_blank" rel="noopener">coppermind.net/wiki/File:Ham_by_Egilde_Art.webp</a><span class="lic">CC BY-NC-ND 4.0</span></div>
-<div class="cred"><b>Mare</b> — Viridializard.<br><a href="https://coppermind.net/wiki/File:Mare_by_Starling_Illu.webp" target="_blank" rel="noopener">coppermind.net/wiki/File:Mare_by_Starling_Illu.webp</a><span class="lic">CC BY-NC-ND 4.0</span></div>
-<div class="cred"><b>Clubs (Cladent)</b> — Ydunn Lopez.<br><a href="https://coppermind.net/wiki/File:Clubs_with_Pipe_by_Ydunn_Lopez.jpeg" target="_blank" rel="noopener">coppermind.net/wiki/File:Clubs_with_Pipe_by_Ydunn_Lopez.jpeg</a><span class="lic">CC BY-NC-ND 4.0</span></div>
-<div class="cred"><b>Lord Renoux</b> — Barthollamew.<br><a href="https://coppermind.net/wiki/File:Renoux_by_Noutsa.kh.webp" target="_blank" rel="noopener">coppermind.net/wiki/File:Renoux_by_Noutsa.kh.webp</a><span class="lic">CC BY-NC-ND 4.0</span></div>
-<div class="cred"><b>Spook (Lestibournes)</b> — clarinking.<br><a href="https://coppermind.net/wiki/File:Spook_by_clarinking.jpg" target="_blank" rel="noopener">coppermind.net/wiki/File:Spook_by_clarinking.jpg</a><span class="lic">CC BY-NC-ND 4.0</span></div>
-<div class="cred"><b>Sazed</b> — Diego López.<br><a href="https://coppermind.net/wiki/File:Sazed_by_Diego_L%C3%B3pez.jpeg" target="_blank" rel="noopener">coppermind.net/wiki/File:Sazed_by_Diego_López.jpeg</a><span class="lic">CC BY-NC-ND 4.0</span></div>
-<div class="cred"><b>Elend Venture</b> — Shuravf.<br><a href="https://coppermind.net/wiki/File:Elend_Shuravf.jpg" target="_blank" rel="noopener">coppermind.net/wiki/File:Elend_Shuravf.jpg</a><span class="lic">CC BY-NC-ND 4.0</span></div>
-<div class="cred"><b>Shan Elariel</b> — Jove.<br><a href="https://coppermind.net/wiki/File:Shan_Elariel_by_Jove.jpg" target="_blank" rel="noopener">coppermind.net/wiki/File:Shan_Elariel_by_Jove.jpg</a><span class="lic">CC BY-NC-ND 4.0</span></div>
-<div class="cred"><b>Interpretive portraits (30)</b> — imagined depictions, not official artwork and not reproductions of published illustrations: Lord Tresting, Kurdon, Tepper, Mennis, Jess, Reen, Ulef, Theron, Prelan Laird, Arriev, Disten, Harmon, Gemmel, Rudd, Rian Strobe, Lord Melend Liese, Jastes Lekal, Hasting, Charrs Entrone, Lady Flavine, Demoux, Bilg, Lady Kliss, Milen, Tyden, Sertes, Tevidian, Tren-Pedri Delouse, Felt, Walin.<span class="lic">Unpublished renderings · no third-party rights claimed</span></div>
-<div class="cred"><b>Monogram plates (7)</b> — lettered plates drawn for this guide where no depiction was found: Yeden, Milev, Cosahn, Carlee, Idren Seeris, Kar, Goradel.<span class="lic">Original work · no third-party rights</span></div>
-      </div>
-      <p class="cred-type">Typefaces: <i>Cormorant Garamond</i> by Christian Thalmann and <i>Spectral</i> by Production Type, both released under the <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>. Both are embedded in this file so the guide sets correctly without a network connection.</p>
-      <p class="cred-type">Reading desk sources (full-book spoilers): <a href="https://readingseconds.com/mistborn-chapter-summary/" target="_blank" rel="noopener">Reading Seconds chapter guide</a>, <a href="https://bookworm.wiki/mistborn/books/mistborn-the-final-empire" target="_blank" rel="noopener">Bookworm chapter index</a>, and <a href="https://wob.coppermind.net/adv_search/?query=Pronunciation" target="_blank" rel="noopener">Sanderson’s pronunciation notes</a>.</p>
-      <div class="corrections">
-        <h3>Notes on this edition</h3>
-        <ul>
-          <li><b>Corrected count.</b> The original guide’s header claimed “43 character entries”; the directory itself contains <b>53</b>. The count has been corrected and every entry preserved.</li>
-          <li><b>Content preserved.</b> All 53 characters, their section assignments, ordering, and original one-line descriptions are retained. The descriptions now sit at the top of each card, with an expanded biography, affiliations, relationships, and reading notes added beneath.</li>
-          <li><b>Portraits.</b> 16 characters have published character illustrations, reproduced from The Coppermind and credited to their artists. Another 30 carry interpretive portraits — imagined depictions made for this companion, labelled as interpretations rather than established artwork. The remaining 7, minor figures with no depiction worth borrowing, carry a lettered plate drawn for this guide.</li>
-          <li><b>Spoilers.</b> Glossary and biography text is limited to what <i>The Final Empire</i> establishes, and avoids explaining the novel’s central mysteries ahead of the page.</li>
-        </ul>
-      </div>
-    </div>
-  </details>
+<section class="credits" id="credits" aria-labelledby="credits-title">
+  <h2 id="credits-title">Credits</h2>
+  <p><i>Cormorant Garamond</i> by Christian Thalmann and <i>Spectral</i> by Production Type are licensed under the <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>.</p>
+  <p>Reading Desk sources contain full-book spoilers. <a href="https://readingseconds.com/mistborn-chapter-summary/" target="_blank" rel="noopener">Reading Seconds chapter guide</a> · <a href="https://bookworm.wiki/mistborn/books/mistborn-the-final-empire" target="_blank" rel="noopener">Bookworm chapter index</a> · <a href="https://wob.coppermind.net/adv_search/?query=Pronunciation" target="_blank" rel="noopener">Sanderson’s pronunciation notes</a></p>
 </section>
 
 <footer class="footer">
   <div class="wrap f-meta">
     <div>
       <div class="f-brand">Mistborn · The Final Empire</div>
-      <p>An unofficial, non-commercial fan-made reading companion. Not affiliated with Brandon Sanderson, Dragonsteel, or the publishers. Character artwork credited to its artists.</p>
+      <p>An unofficial, non-commercial fan-made reading companion.</p>
     </div>
     <a class="top" href="#top">Back to the top ↑</a>
   </div>
@@ -3694,6 +3532,136 @@ html{scroll-behavior:smooth}
 
 </div>
 </main>
+
+<nav class="reader-nav" aria-label="Reading tools">
+  <button class="desk-launch" type="button" data-open-desk aria-haspopup="dialog" aria-controls="reading-desk">
+    <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M3 2h10v14l-5-3.5L3 16V2Z"/><path d="M6 5.5h4m-4 3h4"/></svg>
+    <span>Reading Desk</span><b id="desk-nav-badge"></b>
+  </button>
+</nav>
+
+<dialog class="reading-desk" id="reading-desk" aria-labelledby="desk-title">
+  <button class="desk-chip-btn desk-sheet-close" type="button" id="desk-close" aria-label="Close Reading Desk" autofocus>&times;</button>
+<div class="desk-sheet-content">
+  <header class="desk-head">
+    <div class="desk-head-main">
+      <div class="eyebrow desk-eyebrow">
+        <svg width="20" height="20" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
+          <path d="m20 2 18 18-18 18L2 20Z" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
+          <path d="M13.5 11.5h13v18.5l-6.5-4.5-6.5 4.5V11.5Z" fill="#211a14" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M17 15.5h6m-6 3.8h6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <span>Field Ledger</span>
+      </div>
+      <h2 id="desk-title">Reading Desk</h2>
+      <p class="desk-sub">Keep your place across editions, refresh the last chapters, and look up names without spoiling ahead.</p>
+    </div>
+    <div class="desk-head-actions">
+      <button type="button" id="desk-shield-btn" class="desk-chip-btn" aria-haspopup="dialog">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 19 6v6.2c0 4.2-3 7-7 8.4-4-1.4-7-4.2-7-8.4V6Z"/></svg>
+        <span id="desk-shield-label">Shield · Full book</span>
+      </button>
+      <a class="desk-chip-btn" href="#allomancy-reference">Allomancy ref &#8595;</a>
+    </div>
+  </header>
+
+  <div class="desk-grid">
+    <section class="desk-panel desk-panel-mark" aria-labelledby="resume-title">
+      <span class="desk-kicker">Reading Place</span>
+      <h3 id="resume-title">Pick up where you left off</h3>
+      <div id="desk-place" class="desk-place"></div>
+
+      <form id="desk-bookmark" class="desk-form">
+        <div class="desk-fields">
+          <label for="desk-chapter">
+            <span class="desk-field-label">Chapter</span>
+            <span class="desk-select">
+              <select id="desk-chapter" name="chapter" required><option value="">Choose a chapter</option></select>
+              <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </label>
+          <div>
+            <span class="desk-field-label" id="desk-point-label">Reading point</span>
+            <input type="hidden" name="point" value="scene">
+            <div class="desk-seg" role="radiogroup" aria-labelledby="desk-point-label">
+              <button type="button" class="desk-seg-btn" data-point="scene" role="radio" aria-checked="true">In progress</button>
+              <button type="button" class="desk-seg-btn" data-point="finished" role="radio" aria-checked="false">Finished</button>
+            </div>
+          </div>
+        </div>
+
+        <label for="desk-scene">
+          <span class="desk-field-label">Scene marker <small>(optional)</small></span>
+          <input id="desk-scene" name="scene" maxlength="180" placeholder="e.g. Rooftop lesson with Kelsier, or ball at Keep Elariel">
+        </label>
+
+        <div class="desk-form-foot">
+          <button class="desk-btn-primary" type="submit">Save bookmark</button>
+          <label class="desk-sync-opt">
+            <input type="checkbox" id="desk-sync-shield" name="syncShield" checked>
+            <span>Sync Spoiler Shield to part</span>
+          </label>
+        </div>
+      </form>
+
+      <details id="desk-formats-drawer" class="desk-formats-drawer">
+        <summary>
+          <span>Edition positions</span>
+          <span id="desk-formats-hint" class="desk-hint">Ebook · Audiobook · GraphicAudio</span>
+        </summary>
+        <div class="desk-formats-body">
+          <p id="desk-formats-note" class="desk-note">Save a page, location, or timestamp for each edition against your bookmark.</p>
+          <form id="desk-formats-form" class="desk-formats-form">
+            <div id="desk-formats"></div>
+            <div class="desk-formats-foot">
+              <button type="submit" id="desk-formats-save" class="desk-btn-ghost">Save positions</button>
+            </div>
+          </form>
+        </div>
+      </details>
+
+      <output class="desk-status" id="desk-save-status" role="status"></output>
+    </section>
+
+    <div class="desk-stack">
+      <section class="desk-panel desk-panel-recap" aria-labelledby="recap-title">
+        <div class="desk-panel-head">
+          <div>
+            <span class="desk-kicker">Catch Up</span>
+            <h3 id="recap-title">30-second recap</h3>
+          </div>
+          <div id="desk-recap-controls" class="desk-recap-controls" hidden>
+            <div class="desk-mini-seg" role="group" aria-label="Recap scope">
+              <button type="button" data-recap-mode="recent" aria-pressed="true">Last 2</button>
+              <button type="button" data-recap-mode="part" aria-pressed="false">This part</button>
+            </div>
+            <div class="desk-step-btns" id="desk-recap-steps">
+              <button type="button" id="desk-recap-prev" class="desk-icon-btn" aria-label="Earlier chapters" title="Earlier chapters">&#8592;</button>
+              <button type="button" id="desk-recap-next" class="desk-icon-btn" aria-label="Later chapters" title="Later chapters">&#8594;</button>
+            </div>
+          </div>
+        </div>
+        <div id="desk-shield-banner" class="desk-shield-banner" hidden></div>
+        <div id="desk-recap" class="desk-recap" aria-live="polite"></div>
+      </section>
+
+      <section class="desk-panel desk-panel-lookup" aria-labelledby="lookup-title">
+        <span class="desk-kicker">Spoiler-Safe Index</span>
+        <h3 id="lookup-title">Who was that?</h3>
+        <label class="desk-lookup-label" for="desk-lookup">Name, nickname, role, or phonetic spelling</label>
+        <div class="desk-searchbox">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5" stroke="#c9a86a" stroke-width="1.25"/><path d="M10.6 10.6 14.5 14.5" stroke="#c9a86a" stroke-width="1.25"/></svg>
+          <input id="desk-lookup" type="search" autocomplete="off" placeholder="Try Kel, Say-zed, Valette, or soother…">
+          <button type="button" id="desk-lookup-clear" class="desk-clear-x" aria-label="Clear lookup" hidden>&#215;</button>
+        </div>
+        <div id="desk-lookup-chips" class="desk-chips" aria-label="Quick character lookups"></div>
+        <p id="desk-lookup-status" class="desk-note" role="status"></p>
+        <ul id="desk-lookup-results" class="desk-results"></ul>
+      </section>
+    </div>
+  </div>
+</div>
+</dialog>
 
 <div class="modal-wrap" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-hidden="true">
   <div class="backdrop"></div>
@@ -3983,7 +3951,7 @@ html{scroll-behavior:smooth}
     if (e.key === "Escape" && !e.defaultPrevented && wrap.classList.contains("on")) closeModal();
     if (e.key === "/" && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.altKey &&
         !document.activeElement.closest("input, textarea, select, [contenteditable]") &&
-        !wrap.classList.contains("on") && !document.querySelector(".sh.on") && searchM) {
+        !wrap.classList.contains("on") && !document.querySelector(".sh.on, .reading-desk[open]") && searchM) {
       e.preventDefault();
       searchM.focus();
     }
@@ -4141,7 +4109,7 @@ html{scroll-behavior:smooth}
   toTop.className = "to-top";
   toTop.setAttribute("aria-label", "Back to the top");
   toTop.innerHTML = '<svg width="14" height="18" viewBox="0 0 14 18" fill="none" aria-hidden="true"><path d="M7 17V3M7 3 2 8M7 3l5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  document.body.appendChild(toTop);
+  $(".reader-nav").appendChild(toTop);
   toTop.addEventListener("click", function (e) {
     window.scrollTo({ top: 0, behavior: e.detail > 0 && !reduce ? "smooth" : "instant" });
   });
@@ -4697,7 +4665,7 @@ html{scroll-behavior:smooth}
   }
 
   /* ---------- open / close ---------- */
-  var openFlag = false, lastFocus = null, previousOverflow = "";
+  var openFlag = false, lastFocus = null, previousOverflow = "", afterClose = null;
 
   function setCtx(ctx) {
     ctxEl.textContent = "";
@@ -4712,10 +4680,11 @@ html{scroll-behavior:smooth}
     ctxEl.classList.add("on");
   }
 
-  function openSh(ctx, animate) {
+  function openSh(ctx, animate, onClose) {
     setCtx(ctx || null);
     if (openFlag) return;
     openFlag = true;
+    afterClose = onClose;
     lastFocus = document.activeElement;
     sh.setAttribute("aria-hidden", "false");
     sh.classList.toggle("motion", Boolean(animate));
@@ -4738,6 +4707,9 @@ html{scroll-behavior:smooth}
     if (lastFocus && lastFocus.focus) {
       try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
     }
+    var callback = afterClose;
+    afterClose = null;
+    if (callback) callback();
   }
 
   sh.addEventListener("click", function (e) {
@@ -4823,7 +4795,7 @@ html{scroll-behavior:smooth}
       var n = Number(next);
       if (Number.isInteger(n) && n >= 0 && n <= 5 && n !== level) apply(n);
     },
-    open: function (ctx, animate) { openSh(ctx || null, animate); },
+    open: openSh,
     labelFor: labelFor,
     shortFor: shortFor,
     parts: LV.slice()
@@ -4992,7 +4964,9 @@ html{scroll-behavior:smooth}
   const formatsHint = get("desk-formats-hint");
   const formatsNote = get("desk-formats-note");
   const formatsSave = get("desk-formats-save");
-  const heroBadge = get("desk-hero-badge");
+  const desk = get("reading-desk");
+  const deskContent = desk.querySelector(".desk-sheet-content");
+  const deskBadge = get("desk-nav-badge");
   const shieldBtn = get("desk-shield-btn");
   const shieldLabel = get("desk-shield-label");
   const recapControls = get("desk-recap-controls");
@@ -5255,9 +5229,7 @@ html{scroll-behavior:smooth}
       place.append(presets);
     }
 
-    if (heroBadge) {
-      heroBadge.textContent = mark ? shortChapterLabel(mark.chapter) : "";
-    }
+    deskBadge.textContent = mark ? shortChapterLabel(mark.chapter) : "";
 
     renderFormats();
   }
@@ -5709,8 +5681,35 @@ html{scroll-behavior:smooth}
     renderRecap();
   });
 
+  for (const opener of document.querySelectorAll("[data-open-desk]")) {
+    opener.addEventListener("click", () => {
+      opener.focus({ preventScroll: true });
+      deskContent.scrollTop = 0;
+      desk.showModal();
+    });
+  }
+  get("desk-close").addEventListener("click", () => desk.close());
+  let backdropPressed = false;
+  desk.addEventListener("pointerdown", (event) => {
+    backdropPressed = event.target === desk;
+  });
+  desk.addEventListener("click", (event) => {
+    if (event.target === desk && backdropPressed) desk.close();
+    const link = event.target.closest("a[href^='#']");
+    if (link && !event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      desk.close();
+    }
+  });
+
   shieldBtn.addEventListener("click", (event) => {
-    if (window.__SHIELD__) window.__SHIELD__.open(null, event.detail > 0);
+    if (!window.__SHIELD__) return;
+    const scrollTop = deskContent.scrollTop;
+    desk.close();
+    window.__SHIELD__.open(null, event.detail > 0, () => {
+      desk.showModal();
+      shieldBtn.focus({ preventScroll: true });
+      deskContent.scrollTop = scrollTop;
+    });
   });
 
   lookup.addEventListener("input", renderLookup);

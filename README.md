@@ -63,6 +63,6 @@ Once hosted over HTTPS (for example on GitHub Pages):
 
 After the first visit, `sw.js` caches the companion and icons locally so it launches full-screen and works offline.
 
-## Credits & Disclaimer
+## Credits
 
-An unofficial, non-commercial fan-made reading companion. Not affiliated with Brandon Sanderson, Dragonsteel, or the publishers. Published character illustrations are reproduced from [The Coppermind](https://coppermind.net) under CC BY-NC-ND 4.0 and credited individually inside the companion; interpretive portraits and monogram plates were generated for this guide.
+An unofficial, non-commercial fan companion to Brandon Sanderson’s *The Final Empire*. The companion lists font and Reading Desk sources under Credits and includes portrait attribution in the character entries.
