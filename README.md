@@ -8,8 +8,8 @@ An illustrated, spoiler-conscious guide to Brandon Sanderson’s first Mistborn 
 
 ## Read along
 
-- **Reading Desk** opens from the bottom of the page. Save your chapter, mark it in progress or finished, and add a scene note. Store separate page numbers or timestamps for ebook, audiobook, and GraphicAudio editions. Bookmarks and positions are saved in your browser.
-- **Spoiler Shield** limits character entries, glossary definitions, and Allomantic metals to the part you’ve reached. Set it yourself or sync it to your bookmark.
+- **Reading Desk** opens from the bottom bar on mobile and the top bar on desktop. Choose a chapter and mark it in progress or finished. Use Edit bookmark for scene notes and Edition positions for ebook pages or audio timestamps. The browser saves these on your device.
+- **Spoiler Shield** follows your bookmark. Full profiles and glossary entries unlock as you finish each part, starting with the Prologue open. Recaps and short character descriptions follow completed chapters. To jump to the end of a part, select it in the shield, review the chapter, and choose Save progress.
 - **Recap and character lookup** help you review your last two finished chapters or the current part, and find characters by name, nickname, role, or pronunciation.
 ### Character list
 

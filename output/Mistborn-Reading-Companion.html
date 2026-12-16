@@ -33,7 +33,17 @@
   --ink:#f2e9d8; --ink-dim:#d8cebb; --muted:#b4a894; --faint:#9c907d;
   --gold:#c9a86a; --gold-soft:#e9d0a0; --gold-mid:#c09d64; --gold-deep:#8b6f43;
   --line:rgba(201,168,106,.20); --line-soft:rgba(201,168,106,.105);
-  --r:2px;
+  --r-small:7px; --r:12px; --r-panel:18px; --r-sheet:22px;
+  /* Warm light from the upper left catches the lip of the brass. */
+  /* Irregular hairlines in the direction of the polish, tiled at native size. */
+  --brushing:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='149' height='37' fill='none' stroke-width='.6'%3E%3Cpath stroke='%23fff2c9' opacity='.028' d='M4 1.5h46m34 0h8M53 3.5h70M11 5.5h19M37 8h6m25 0h71M8 11.5h95M77 12.5h60M22 14.5h18M2 17h61m52 0h28M35 21.5h56M66 23h72M7 25.5h18m4 0h29M94 29.5h32M3 32h84M42 35.5h77'/%3E%3Cpath stroke='%23260f00' opacity='.055' d='M22 2.5h69M67 5h73M12 7.5h47M48 9.5h69M1 12.5h29M85 14.5h53M4 16h52M38 18.5h77M96 20.5h45M5 22h52M14 24.5h93M67 26.5h23M33 28.5h28m21 0h64M2 30.5h40M49 33.5h77M93 36.5h43'/%3E%3C/svg%3E");
+  --brass-edge:linear-gradient(116deg,#735334,#c5a26a 12%,#83663f 23%,#49321f 46%,#735735 73%,#ad8854 85%,#503a24);
+  --brass-face:var(--brushing),
+    linear-gradient(180deg,#fff1bc66,transparent 9%,#46240814 74%,#4f2b124d),
+    linear-gradient(112deg,#b18a51,#ddbc78 13%,#edcf92 19%,#cda661 35%,#b99051 52%,#dbb974 76%,#e9cc90 81%,#b18a52);
+  --brass-bevel:inset 0 1px #fff3ccad,inset 0 -2px #68421999,inset 1px 0 #fbe0a488,inset -1px 0 #75471980;
+  --bronze-face:linear-gradient(172deg,#30261c,#201a14 46%,#15110e);
+  --bronze-edge:linear-gradient(125deg,#99794e,#53412e 27%,#34291f 53%,#735633 88%,#443221);
   --max:1160px;
   --gut:clamp(18px,4vw,40px);
   /* five type steps */
@@ -45,6 +55,15 @@
   --serif-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --serif-text:"Spectral",Georgia,"Times New Roman",serif;
   --ease:cubic-bezier(.22,.61,.36,1);
+}
+/* Continuous corners need a longer shoulder than circular arcs. */
+@supports (corner-shape:squircle){
+  :root{--r-small:10px; --r:18px; --r-panel:26px; --r-sheet:32px}
+  :where(button,input,select,.hero-card,.portrait,.portrait img,.searchbox,.modal,
+    .sh-panel,.sh-ctx,.seal-i,.tbar-links,.tbar-search,.tbar-panel,.reader-filter,
+    .reading-desk,.desk-panel,.desk-seg,.desk-mini-seg,.desk-metal,.desk-badge,
+    .desk-chip-btn,.desk-cast a,.desk-searchbox,.desk-result-card,.desk-result-card img),
+  .portrait::before,.modal::before,.desk-panel::before,.p-toggle::before{corner-shape:squircle}
 }
 *{box-sizing:border-box}
 figure{margin:0}
@@ -348,7 +367,7 @@ section{scroll-margin-top:90px}
 .p-toggle{
   position:absolute;top:10px;right:0;z-index:4;
   width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;
-  background:rgba(10,9,8,.55);border:1px solid var(--line);border-radius:50%;
+  background:rgba(10,9,8,.55);border:1px solid var(--line);border-radius:var(--r);
   color:var(--gold);cursor:pointer;padding:0;
   transition:color .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease);
 }
@@ -362,8 +381,9 @@ section{scroll-margin-top:90px}
 }
 .person:not(.open):first-child{padding-top:0}
 .person:not(.open) .card-body{padding-right:44px}
-.person:not(.open) .portrait{max-width:78px;padding:3px;box-shadow:none}
-.person:not(.open) .portrait::before{inset:2px}
+.person:not(.open) .portrait{border-radius:var(--r);max-width:78px;padding:3px;box-shadow:none}
+.person:not(.open) .portrait::before{inset:2px;border-radius:calc(var(--r) - 3px)}
+.person:not(.open) .portrait img{border-radius:calc(var(--r) - 4px)}
 .person:not(.open) .p-tag{display:none}
 .person:not(.open) .card-role{font-size:1rem;line-height:1.3}
 .person:not(.open) .card-body h3{font-size:clamp(1.375rem,1.2rem + .55vw,1.625rem);margin-top:0}
@@ -387,13 +407,13 @@ section{scroll-margin-top:90px}
 
 /* framed portrait plate */
 .portrait{
-  position:relative;padding:8px;background:linear-gradient(158deg,#1e1915,#0f0d0b 72%);
+  position:relative;padding:8px;border-radius:var(--r-panel);background:linear-gradient(158deg,#1e1915,#0f0d0b 72%);
   border:1px solid rgba(201,168,106,.32);
   box-shadow:0 26px 54px -36px #000,inset 0 1px 0 rgba(233,208,160,.09);
 }
-.portrait::before{content:"";position:absolute;inset:4px;z-index:2;pointer-events:none;
+.portrait::before{border-radius:calc(var(--r-panel) - 5px);content:"";position:absolute;inset:4px;z-index:2;pointer-events:none;
   border:1px solid rgba(201,168,106,.17)}
-.portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;
+.portrait img{border-radius:calc(var(--r-panel) - 9px);width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;
   filter:saturate(.97) contrast(1.02);position:relative;z-index:1}
 .p-tag{display:block;position:relative;z-index:2;margin-top:10px;text-align:center;
   font:500 10px/1.5 var(--serif-text);letter-spacing:.19em;text-transform:uppercase;
@@ -520,12 +540,12 @@ section{scroll-margin-top:90px}
 .modal:focus{outline:none}
 .modal{
   position:relative;width:100%;max-width:min(600px,100%);max-height:86vh;overflow:auto;
-  padding:clamp(28px,4vw,44px);border:1px solid rgba(201,168,106,.36);border-radius:var(--r);
+  padding:clamp(28px,4vw,44px);border:1px solid rgba(201,168,106,.36);border-radius:var(--r-panel);
   background:linear-gradient(165deg,#1b1713,#100e0c 70%);
   box-shadow:0 50px 110px -44px #000,0 0 0 1px rgba(0,0,0,.55);
   animation:pop .22s var(--ease) both;
 }
-.modal::before{content:"";position:absolute;inset:6px;pointer-events:none;
+.modal::before{border-radius:calc(var(--r-panel) - 7px);content:"";position:absolute;inset:6px;pointer-events:none;
   border:1px solid rgba(201,168,106,.13)}
 .modal::after{content:"";position:absolute;top:-4px;left:50%;width:7px;height:7px;margin-left:-3.5px;
   background:#151210;border:1px solid rgba(201,168,106,.5);transform:rotate(45deg);pointer-events:none}
@@ -895,7 +915,7 @@ section{scroll-margin-top:90px}
   /* the glossary arrives as a sheet on a phone */
   .modal-wrap{align-items:flex-end;padding:0}
   .modal{
-    max-width:none;width:100%;max-height:88svh;border-radius:0;
+    max-width:none;width:100%;max-height:88svh;border-radius:var(--r-sheet) var(--r-sheet) 0 0;
     border-left:0;border-right:0;border-bottom:0;
     padding:32px 22px calc(28px + env(safe-area-inset-bottom));
     background:linear-gradient(172deg,#1d1a16,#100e0c 62%);
@@ -1055,7 +1075,7 @@ html,body{overflow-x:clip}
 .person.sealed .seal:active{opacity:.86}
 .person.sealed .seal-i{
   flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;
-  border:1px solid rgba(201,168,106,.24);border-radius:50%;color:var(--gold-mid);
+  border:1px solid rgba(201,168,106,.24);border-radius:var(--r);color:var(--gold-mid);
   background:radial-gradient(120% 120% at 50% 0%,rgba(201,168,106,.1),rgba(12,11,9,.6));
 }
 .person.sealed .seal-i svg{width:15px;height:15px}
@@ -1101,7 +1121,7 @@ html,body{overflow-x:clip}
   -webkit-overflow-scrolling:touch;
   padding:22px clamp(18px,5vw,30px) calc(20px + env(safe-area-inset-bottom));
   border:1px solid rgba(201,168,106,.32);border-bottom:0;
-  border-radius:var(--r) var(--r) 0 0;
+  border-radius:var(--r-sheet) var(--r-sheet) 0 0;
   background:linear-gradient(172deg,#1d1915,#100e0c 68%,#0c0b09);
   box-shadow:0 -40px 90px -40px #000,inset 0 1px 0 rgba(233,208,160,.07);
   transform:translateY(101%);
@@ -1116,7 +1136,7 @@ html,body{overflow-x:clip}
 }
 .sh-x{
   position:absolute;right:14px;top:16px;width:34px;height:34px;display:grid;place-items:center;
-  border:1px solid rgba(201,168,106,.2);border-radius:50%;background:none;color:var(--muted);
+  border:1px solid rgba(201,168,106,.2);border-radius:var(--r);background:none;color:var(--muted);
   font:400 16px/1 var(--serif-text);cursor:pointer;
   transition:color .25s var(--ease),border-color .25s var(--ease),transform .2s var(--ease-out);
 }
@@ -1133,7 +1153,7 @@ html,body{overflow-x:clip}
   margin:9px 0 0;font:400 12.5px/1.6 var(--serif-text);color:var(--faint);max-width:44ch;
 }
 .sh-ctx{
-  display:none;margin:14px 0 0;padding:11px 13px;border-radius:10px;
+  display:none;margin:14px 0 0;padding:11px 13px;border-radius:var(--r);
   border:1px solid rgba(201,168,106,.2);
   background:linear-gradient(90deg,rgba(201,168,106,.08),rgba(201,168,106,.015));
   font:400 12px/1.55 var(--serif-text);color:var(--ink-dim);
@@ -1142,12 +1162,12 @@ html,body{overflow-x:clip}
 .sh-ctx b{color:var(--gold-soft);font-weight:500}
 @keyframes ctxIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 
-.sh-lvls{display:grid;gap:7px;margin:18px 0 0}
+.sh-lvls{display:grid;margin:18px 0 0;border-top:1px solid var(--line)}
 .sh-lvl{
   display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 12px;
   padding:11px 14px;text-align:left;cursor:pointer;
-  border:1px solid rgba(201,168,106,.14);border-radius:11px;
-  background:rgba(255,255,255,.012);color:inherit;
+  border:0;border-bottom:1px solid var(--line);border-radius:0;
+  background:none;color:inherit;
   transition:border-color .3s var(--ease),background .35s var(--ease),
     box-shadow .35s var(--ease),transform .2s var(--ease-out);
 }
@@ -1164,7 +1184,7 @@ html,body{overflow-x:clip}
 .sh-lvl[aria-checked="true"]{
   border-color:rgba(201,168,106,.46);
   background:linear-gradient(90deg,rgba(201,168,106,.11),rgba(201,168,106,.015));
-  box-shadow:inset 2px 0 0 var(--gold),0 10px 26px -22px #000;
+  box-shadow:inset 0 1px #c9a86a66;
 }
 .sh-lvl[aria-checked="true"] .k{color:var(--gold-soft)}
 .sh-lvl[aria-checked="true"] .n{color:var(--gold)}
@@ -1175,13 +1195,24 @@ html,body{overflow-x:clip}
 
 .sh-done{
   width:100%;min-height:48px;margin-top:16px;cursor:pointer;
-  border:1px solid rgba(201,168,106,.5);border-radius:999px;
-  background:linear-gradient(100deg,#8b6f43,#c9a86a 46%,#e9d0a0 62%,#b4925f);
+  border-radius:var(--r);
   color:#15110c;font:600 11px/1 var(--serif-text);letter-spacing:.2em;text-transform:uppercase;
-  box-shadow:0 16px 34px -22px #000,inset 0 1px 0 rgba(255,248,232,.4);
   transition:transform .18s var(--ease-out),box-shadow .3s var(--ease),filter .3s var(--ease);
 }
-.sh-done:hover{filter:brightness(1.05)}
+.sh-done,.desk-btn-primary{
+  border:1px solid #896537;background:var(--brass-face);
+  background-size:auto,100% 100%,116% 100%;
+  background-position:0 0,0 0,65% 0;
+  box-shadow:var(--brass-bevel),0 3px 6px #0006;
+  text-shadow:0 1px #fff0c166;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .sh-done,.reading-desk .desk-btn-primary{
+    transition:background-position .55s var(--ease-out),transform .16s var(--ease-out),box-shadow .16s;
+  }
+  .sh-done:hover,.desk-btn-primary:hover{background-position:0 0,0 0,15% 0}
+}
+.sh-done:active,.desk-btn-primary:active{box-shadow:inset 0 2px 4px #44240780,inset 0 -1px #fff3cc99}
 .sh-done:active{transform:scale(.985)}
 
 @media (max-width:720px){
@@ -1192,7 +1223,7 @@ html,body{overflow-x:clip}
 @media (min-width:721px){
   .sh-panel{
     left:50%;right:auto;top:50%;bottom:auto;width:min(500px,calc(100% - 40px));
-    max-height:86vh;border-bottom:1px solid rgba(201,168,106,.32);border-radius:var(--r);
+    max-height:86vh;border-bottom:1px solid rgba(201,168,106,.32);border-radius:var(--r-panel);
     padding:26px 28px 24px;
     transform:translate(-50%,-46%) scale(.985);opacity:0;
     transition:transform .3s cubic-bezier(.42,0,.78,.28),opacity .28s linear;
@@ -1230,11 +1261,13 @@ html,body{overflow-x:clip}
 }
 .hero-stage{display:block}
 .hero-card{
-  position:relative;overflow:hidden;isolation:isolate;
+  position:relative;isolation:isolate;
   padding:clamp(20px,5.2vw,34px) clamp(15px,4.4vw,34px);
-  border:1px solid rgba(201,168,106,.26);border-radius:16px;
-  background:linear-gradient(180deg,#171310 0%,#0b0a09 74%,#12100d 100%);
-  box-shadow:inset 0 1px 0 rgba(240,216,139,.13),0 26px 54px -34px #000;
+  border:1px solid transparent;
+  background:linear-gradient(180deg,#181410,#0b0a09 74%,#12100d) padding-box,var(--brass-edge) border-box;
+  border-radius:var(--r-panel);
+  overflow:clip;
+  box-shadow:inset 0 1px 0 #f0d88b24,inset 0 0 0 4px #0e0b09,inset 0 0 0 5px #c9a86a1c;
   animation:hcIn 1s var(--ease-out) both;
 }
 @keyframes hcIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -1293,7 +1326,9 @@ html,body{overflow-x:clip}
   margin:.16em 0 0;
   font:600 clamp(38px,11.6vw,74px)/1 var(--serif-display);
   text-transform:uppercase;letter-spacing:.075em;text-indent:.075em;
-  background:linear-gradient(135deg,#f7e6ad 0%,#c9a86a 34%,#fff3c4 52%,#a8834a 74%,#e9d0a0 100%);
+  background:var(--brushing),
+    linear-gradient(180deg,#fff6cb66,transparent 42%,#713e121f 64%,#ffedb559 84%,transparent),
+    linear-gradient(112deg,#c59b5e,#f6dfaa 16%,#c29b5d 32%,#eac98a 46%,#fff0bf 54%,#b99255 71%,#ebcd93 93%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   -webkit-text-fill-color:transparent;
   animation:hcUp 1.05s var(--ease-out) .26s both;
@@ -1327,14 +1362,16 @@ html,body{overflow-x:clip}
 .hero-jump::-webkit-scrollbar{display:none}
 .hero-jump a{
   flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:0 14px;
-  border:1px solid rgba(201,168,106,.26);border-radius:999px;text-decoration:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.006));
+  text-decoration:none;position:relative;
   color:var(--ink-dim);font:500 10.5px/1 var(--serif-text);letter-spacing:.16em;text-transform:uppercase;
-  transition:border-color .3s var(--ease),color .3s var(--ease),
-    background .3s var(--ease),transform .2s var(--ease-out);
+  transition:color .3s var(--ease),transform .2s var(--ease-out);
 }
 .hero-jump a b{font-weight:500;font-size:11px;letter-spacing:.04em;color:var(--gold)}
-.hero-jump a:hover{border-color:rgba(201,168,106,.5);color:var(--ink)}
+.hero-jump a+a::before{
+  content:"";position:absolute;left:-7px;width:5px;height:5px;
+  transform:rotate(45deg);background:var(--brass-edge);
+}
+.hero-jump a:hover{color:var(--gold-soft)}
 .hero-jump a:active{transform:scale(.97)}
 
 @media (min-width:760px){
@@ -1415,10 +1452,14 @@ html{scroll-behavior:smooth}
   color:var(--ink-dim);font:500 14px/1 var(--serif-text);
 }
 .tbar-links a:is(:focus-visible,:hover){color:var(--gold-soft)}
-.tbar-links,.tbar-btn,.tbar-search,.to-top,.desk-launch,.reader-filter,.reader-nav .shield-pill{
-  min-height:44px;border:1px solid rgba(201,168,106,.45);border-radius:999px;
-  background:linear-gradient(#282018,#16120e);
-  box-shadow:0 8px 18px -8px #000,inset 0 1px 0 rgba(233,208,160,.14);
+.tbar-links,.tbar-btn,.tbar-search,.to-top,.desk-launch,.reader-filter,.tbar .shield-pill{
+  min-height:44px;border:1px solid transparent;border-radius:var(--r);
+  background:var(--brushing) padding-box,var(--bronze-face) padding-box,var(--bronze-edge) border-box;
+  box-shadow:0 3px 6px #0006,inset 0 1px #ffdfa51f,inset 0 -2px #0005;
+}
+.tbar-search,.reader-filter{
+  background:linear-gradient(#0e0c0a,#191510) padding-box,linear-gradient(#33291f,#796043) border-box;
+  box-shadow:inset 0 2px 5px #0009,0 1px #f4d39614;
 }
 .tbar-btn{
   display:none;width:44px;height:44px;padding:0;color:var(--gold-soft);
@@ -1443,11 +1484,11 @@ html{scroll-behavior:smooth}
   color:var(--gold-soft);font:500 14px/1.2 var(--serif-text);cursor:pointer;
 }
 .reader-filter svg{position:absolute;right:13px;pointer-events:none}
-.reader-nav .shield-pill{
+.tbar .shield-pill{
   display:grid;place-items:center;pointer-events:auto;flex:none;
   height:46px;aspect-ratio:1;padding:0;cursor:pointer;color:var(--gold);
 }
-.reader-nav .shield-pill.armed{border-color:var(--gold)}
+.tbar .shield-pill.armed{border-color:var(--gold)}
 .tbar-search:focus-within,.reader-filter:focus-within,.reader-filter:hover{border-color:var(--gold-soft)}
 .reader-filter select:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
 .tbar :is(a,button,select):focus-visible{
@@ -1458,7 +1499,7 @@ html{scroll-behavior:smooth}
   width:min(240px,calc(100vw - 2 * var(--gut)));
   display:grid;padding:4px 7px;max-height:calc(100dvh - var(--toolbar-height) - env(safe-area-inset-top) - 108px);overflow-y:auto;
   background:linear-gradient(150deg,#241d16,#14110e);
-  border:1px solid rgba(201,168,106,.35);border-radius:16px;
+  border:1px solid rgba(201,168,106,.35);border-radius:var(--r-panel);
   box-shadow:0 12px 28px -12px #000;
 }
 .tbar-panel[hidden]{display:none}
@@ -1472,12 +1513,18 @@ html{scroll-behavior:smooth}
   border-top:1px solid var(--line);padding:14px 9px 7px;
   color:var(--gold);font:500 11px/1.3 var(--serif-text);letter-spacing:.1em;text-transform:uppercase;
 }
-.tbar-panel .reader-filter{margin:0 4px 7px;border-radius:10px}
+.tbar-panel .reader-filter{margin:0 4px 7px}
 .tbar-panel .reader-filter select{font-size:16px}
 .controls{position:static}
 .mcount{display:block;margin:18px 0 0;color:var(--muted);font-size:var(--t-small)}
 @media (max-width:850px){
   .tbar-links{display:none}
+  .reader-nav .to-top{
+    position:absolute;right:max(12px,env(safe-area-inset-right));margin:0;translate:0 8px;
+  }
+  .reader-nav .to-top.on{translate:0 0}
+  .reader-nav .desk-launch{max-width:calc(100vw - 120px)}
+  .tbar .shield-pill{height:44px}
   .tbar-btn{display:inline-flex}
   .tbar-inner{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
   .tbar-panel{left:max(12px,env(safe-area-inset-left))}
@@ -1486,7 +1533,7 @@ html{scroll-behavior:smooth}
 @media (min-width:851px){
   .reader-nav{position:static;flex:none;padding:0;background:none}
   .reader-nav::before,.reader-nav::after,.reader-nav .reader-mist{display:none}
-  .reader-nav .desk-launch,.reader-nav .shield-pill{height:44px}
+  .reader-nav .desk-launch,.tbar .shield-pill{height:44px}
 }
 @media (min-width:851px) and (max-width:1100px){
   .tbar-inner{padding-inline:16px}
@@ -1503,6 +1550,8 @@ html{scroll-behavior:smooth}
 }
 @media (max-width:350px){
   .tbar-search{padding-inline:9px;gap:6px}
+  .desk-launch{padding-inline:8px;gap:5px;font-size:13px}
+  .desk-launch b{padding-left:6px;margin:0;font-size:12px}
 }
 
 /* Coordinate the modal with the portrait and emblem reveals. */
@@ -1600,7 +1649,7 @@ html{scroll-behavior:smooth}
 @keyframes shield-dialog{from{opacity:.65;translate:0 8px}to{opacity:1;translate:none}}
 
 
-/* The title and portrait act as a larger target. The circular control follows
+/* The title and portrait act as a larger target. The control follows
    the expanded entry inside its own rail, leaving the reading text clear. */
 .p-toggle-rail{
   position:absolute;inset:4px 0 8px auto;z-index:4;width:44px;pointer-events:none;
@@ -1610,7 +1659,7 @@ html{scroll-behavior:smooth}
   border:0;background:none;isolation:isolate;
 }
 .p-toggle-rail .p-toggle::before{
-  content:"";position:absolute;inset:4px;z-index:-1;border-radius:50%;
+  content:"";position:absolute;inset:4px;z-index:-1;border-radius:var(--r);
   border:1px solid var(--line);background:#18140f;
 }
 .p-toggle-rail .p-toggle:hover::before,.p-toggle-rail .p-toggle:focus-visible::before{
@@ -1646,15 +1695,15 @@ html{scroll-behavior:smooth}
 html:has(.reading-desk[open]){overflow-y:hidden}
 .reading-desk{
   position:fixed;inset:auto 0 0;margin:0 auto;padding:0;
-  width:min(100%,1000px);max-width:none;max-height:88dvh;
+  width:min(100%,680px);max-width:none;max-height:88dvh;
   overflow:hidden;
-  border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;
+  border:1px solid var(--line);border-bottom:0;border-radius:var(--r-sheet) var(--r-sheet) 0 0;
   color:var(--ink);background:#100e0c;box-shadow:0 -24px 72px rgba(0,0,0,.45);
 }
 .reading-desk::backdrop{background:rgba(0,0,0,.68)}
 .reading-desk [hidden]{display:none !important}
 .desk-sheet-content{
-  max-height:88dvh;overflow:auto;overscroll-behavior:contain;
+  height:min(660px,88dvh);overflow:auto;overscroll-behavior:contain;
   padding:clamp(18px,3vw,32px);padding-bottom:calc(clamp(18px,3vw,32px) + env(safe-area-inset-bottom));
 }
 .desk-chip-btn.desk-sheet-close{
@@ -1665,14 +1714,14 @@ html:has(.reading-desk[open]){overflow-y:hidden}
 @media (prefers-reduced-motion:no-preference){
   .reading-desk[open]{animation:shield-slide 300ms var(--ease-drawer) both}
   .reading-desk[open]::backdrop{animation:backdrop-reveal 210ms var(--ease-out) both}
-  .reader-nav button,.reading-desk .desk-chip-btn,.allomancy-actions .desk-chip-btn,.p-toggle-rail .p-toggle{
+  .tbar .shield-pill,.reader-nav button,.reading-desk .desk-chip-btn,.allomancy-actions .desk-chip-btn,.p-toggle-rail .p-toggle{
     transition:scale 220ms var(--ease-out),color .2s,border-color .2s,background-color .2s;
   }
   .tbar .to-top{
     transition:margin-left 320ms var(--ease-drawer),translate 320ms var(--ease-drawer),
       opacity 180ms ease-out,visibility 180ms,scale 220ms var(--ease-out),color .2s,border-color .2s;
   }
-  .reader-nav button:active,.to-top:active,.desk-chip-btn:active,.p-toggle-rail .p-toggle:active{
+  .tbar .shield-pill:active,.reader-nav button:active,.to-top:active,.desk-chip-btn:active,.p-toggle-rail .p-toggle:active{
     scale:.96;transition-duration:90ms;
   }
 }
@@ -1681,17 +1730,11 @@ html:has(.reading-desk[open]){overflow-y:hidden}
   flex-wrap:wrap;margin-bottom:clamp(16px,2.4vw,24px);padding-right:48px;
 }
 .desk-head-main{min-width:0;max-width:60ch}
-.desk-eyebrow{margin-bottom:8px;gap:9px}
-.desk-eyebrow svg{flex:none;color:var(--gold)}
 .desk-head h2{font-size:clamp(2rem,3.6vw,3rem);line-height:1.02;color:var(--ink)}
-.desk-sub{
-  margin:7px 0 0;font:italic 400 clamp(1.02rem,.96rem + .35vw,1.2rem)/1.4 var(--serif-display);
-  color:var(--muted);
-}
 .desk-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .desk-chip-btn{
   display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;
-  border:1px solid rgba(201,168,106,.28);border-radius:999px;text-decoration:none;
+  border:1px solid rgba(201,168,106,.28);border-radius:var(--r);text-decoration:none;
   background:linear-gradient(180deg,rgba(201,168,106,.08),rgba(201,168,106,.02));
   color:var(--ink-dim);font:500 10px/1 var(--serif-text);letter-spacing:.15em;
   text-transform:uppercase;cursor:pointer;white-space:nowrap;
@@ -1701,19 +1744,33 @@ html:has(.reading-desk[open]){overflow-y:hidden}
 .desk-chip-btn:hover{border-color:rgba(201,168,106,.55);color:var(--gold-soft);background:rgba(201,168,106,.12)}
 .desk-chip-btn.armed{border-color:rgba(201,168,106,.45);color:var(--gold-soft)}
 
-.desk-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:16px;align-items:start}
-.desk-stack{display:grid;align-content:start;gap:16px}
+.desk-views{display:flex;gap:clamp(12px,4vw,28px);margin-bottom:16px;border-bottom:1px solid var(--line)}
+.desk-views button{
+  flex:1;padding:10px 0;min-height:44px;background:none;border:0;border-bottom:2px solid transparent;
+  cursor:pointer;color:var(--muted);font:500 15px/1.2 var(--serif-text);
+}
+.desk-views button:is(:hover,[aria-pressed="true"]){color:var(--gold-soft);border-color:var(--gold)}
+.desk-edit[open] .desk-form{padding:6px 0 16px}
+#desk-place[hidden]+.desk-edit{margin-top:0;border-top:0}
+#sh-preview{margin-top:14px;color:var(--gold-soft)}
+.desk-edit + .desk-formats-drawer{margin-top:0;border-top:0}
+.desk-panel-mark .desk-place{margin-bottom:0}
+.desk-scene-editor summary{cursor:pointer;color:var(--gold-soft);font-size:14px}
+.desk-scene-editor input{margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  .reading-desk[open] .desk-panel:not([hidden]){animation:reader-reveal 220ms var(--ease-out)}
+}
 .desk-panel{
   position:relative;min-width:0;padding:clamp(18px,2.6vw,28px);
-  border:1px solid rgba(201,168,106,.24);border-radius:var(--r);
+  border:1px solid transparent;border-radius:var(--r-panel);
   background:
     radial-gradient(95% 70% at 8% 0%,rgba(201,168,106,.075),transparent 68%),
-    linear-gradient(168deg,#171310 0%,#100d0b 78%,#0d0b09 100%);
+    linear-gradient(168deg,#171310 0%,#100d0b 78%,#0d0b09 100%) padding-box,var(--bronze-edge) border-box;
   box-shadow:0 24px 54px -40px #000,inset 0 1px 0 rgba(233,208,160,.07);
 }
 .desk-panel::before{
   content:"";position:absolute;inset:5px;pointer-events:none;
-  border:1px solid rgba(201,168,106,.065);
+  border:1px solid rgba(201,168,106,.065);border-radius:calc(var(--r-panel) - 6px);
 }
 .desk-panel::after{
   content:"";position:absolute;top:-4px;left:50%;width:7px;height:7px;margin-left:-3.5px;
@@ -1742,7 +1799,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
 /* Bookmark ledger summary card */
 .desk-place{
   display:grid;gap:10px;margin:0 0 18px;padding:13px 15px;
-  border:1px solid var(--line-soft);border-inline-start:2px solid var(--gold);border-radius:var(--r);
+  border-block:1px solid var(--line);
   background:linear-gradient(110deg,rgba(201,168,106,.07),rgba(18,15,12,.6) 75%);
   color:var(--ink-dim);font-size:var(--t-small);overflow-wrap:anywhere;
 }
@@ -1752,14 +1809,14 @@ html:has(.reading-desk[open]){overflow-y:hidden}
 .desk-place-part{font:500 10px/1 var(--serif-text);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .desk-place-meta{display:flex;align-items:center;gap:8px;margin-left:auto}
 .desk-badge{
-  display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;
+  display:inline-flex;align-items:center;padding:3px 8px;border-radius:var(--r-small);
   border:1px solid rgba(201,168,106,.32);background:rgba(201,168,106,.09);
   color:var(--gold-soft);font:500 10px/1 var(--serif-text);letter-spacing:.12em;text-transform:uppercase;
 }
 .desk-badge.done{border-color:rgba(233,208,160,.45);background:rgba(201,168,106,.16)}
 .desk-pct{font:500 11px/1 var(--serif-text);color:var(--faint);font-variant-numeric:tabular-nums}
 .desk-meter{
-  position:relative;height:5px;border-radius:999px;overflow:hidden;
+  position:relative;height:5px;border-radius:var(--r-small);overflow:hidden;
   background:rgba(201,168,106,.11);border:1px solid rgba(201,168,106,.16);
 }
 .desk-meter-fill{
@@ -1777,7 +1834,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
 }
 .desk-edition-pills{display:flex;flex-wrap:wrap;gap:6px}
 .desk-edition-pill{
-  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:var(--r);
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:var(--r-small);
   border:1px solid var(--line);background:rgba(16,13,11,.75);color:var(--ink-dim);
   font:400 12px/1.3 var(--serif-text);cursor:pointer;
   transition:border-color .18s var(--ease),color .18s var(--ease);
@@ -1788,17 +1845,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;
   padding-top:4px;border-top:1px solid var(--line-soft);
 }
-.desk-place-foot{font-size:12px;color:var(--faint);margin-left:auto}
-.desk-empty-title{font:italic 500 1.06rem/1.35 var(--serif-display);color:var(--ink);margin:0}
-.desk-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.desk-preset-btn{
-  padding:5px 10px;min-height:32px;border:1px solid rgba(201,168,106,.26);border-radius:999px;
-  background:rgba(201,168,106,.05);color:var(--gold-soft);
-  font:400 12.5px/1.2 var(--serif-text);cursor:pointer;
-  transition:border-color .18s var(--ease),background .18s var(--ease);
-}
-.desk-preset-btn:hover{border-color:rgba(201,168,106,.55);background:rgba(201,168,106,.13)}
-
+.desk-place-foot{font-size:12px;color:var(--faint)}
 /* Form controls */
 .desk-form,.desk-fields{display:grid;gap:12px;align-items:start}
 .desk-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1836,7 +1883,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
   border:1px solid rgba(201,168,106,.26);border-radius:var(--r);background:#0f0d0b;
 }
 .desk-seg-btn{
-  border:1px solid transparent;border-radius:1px;background:none;color:var(--muted);
+  border:1px solid transparent;border-radius:calc(var(--r) - 4px);background:none;color:var(--muted);
   padding:6px 8px;font:500 13.5px/1.1 var(--serif-text);cursor:pointer;
   transition:color .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease);
 }
@@ -1854,13 +1901,10 @@ html:has(.reading-desk[open]){overflow-y:hidden}
 .desk-btn-primary{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   min-height:44px;padding:0 22px;border-radius:var(--r);cursor:pointer;
-  background:linear-gradient(180deg,#dfc38c,#c4a166);
-  border:1px solid rgba(233,208,160,.52);
-  box-shadow:inset 0 1px 0 rgba(255,246,225,.4),0 12px 26px -18px #000;
   color:#1a1308;font:500 14.5px/1 var(--serif-text);letter-spacing:.04em;
   transition:background .2s var(--ease),box-shadow .2s var(--ease),transform .15s var(--ease-out);
 }
-.desk-btn-primary:hover{background:linear-gradient(180deg,#eed6a6,#d2b076)}
+
 .desk-btn-primary:active{transform:scale(.98)}
 .desk-btn-ghost{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
@@ -1877,14 +1921,6 @@ html:has(.reading-desk[open]){overflow-y:hidden}
   border-bottom:1px solid transparent;transition:color .18s var(--ease),border-color .18s var(--ease);
 }
 .desk-btn-quiet:hover{color:var(--gold-soft);border-bottom-color:rgba(201,168,106,.4)}
-
-.desk-sync-opt{
-  display:inline-flex !important;grid-template-columns:none;align-items:center;gap:8px;
-  cursor:pointer;color:var(--muted) !important;font-size:13.5px !important;
-}
-.desk-sync-opt input[type="checkbox"]{
-  width:16px;height:16px;min-height:0;margin:0;accent-color:var(--gold);cursor:pointer;
-}
 
 /* Collapsible edition positions drawer */
 .desk-formats-drawer{
@@ -1926,10 +1962,10 @@ html:has(.reading-desk[open]){overflow-y:hidden}
 /* Recap controls & items */
 .desk-recap-controls{display:flex;align-items:center;gap:6px}
 .desk-mini-seg{
-  display:inline-flex;border:1px solid var(--line);border-radius:var(--r);background:#0f0d0b;padding:2px;
+  display:inline-flex;border:1px solid var(--line);border-radius:var(--r-small);background:#0f0d0b;padding:2px;
 }
 .desk-mini-seg button{
-  background:none;border:0;padding:5px 9px;border-radius:1px;cursor:pointer;
+  background:none;border:0;padding:5px 9px;border-radius:calc(var(--r-small) - 3px);cursor:pointer;
   color:var(--muted);font:500 11px/1.1 var(--serif-text);letter-spacing:.08em;text-transform:uppercase;
   transition:color .16s var(--ease),background .16s var(--ease);
 }
@@ -1937,19 +1973,13 @@ html:has(.reading-desk[open]){overflow-y:hidden}
 .desk-step-btns{display:inline-flex;gap:4px}
 .desk-icon-btn{
   width:28px;height:28px;display:inline-grid;place-items:center;padding:0;
-  border:1px solid var(--line);border-radius:var(--r);background:#120f0d;
+  border:1px solid var(--line);border-radius:var(--r-small);background:#120f0d;
   color:var(--gold-soft);font:400 14px/1 var(--serif-text);cursor:pointer;
   transition:border-color .16s var(--ease),background .16s var(--ease);
 }
 .desk-icon-btn:hover:not(:disabled){border-color:var(--gold);background:#201913}
 .desk-icon-btn:disabled{opacity:.32;cursor:default}
 
-.desk-shield-banner{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  margin-bottom:12px;padding:9px 12px;border:1px solid rgba(201,168,106,.34);border-radius:var(--r);
-  background:rgba(201,168,106,.08);color:var(--ink-dim);font-size:13px;line-height:1.45;
-}
-.desk-shield-banner strong{color:var(--gold-soft);font-weight:500}
 .desk-recap.scrollable{
   max-height:360px;overflow-y:auto;padding-right:6px;
   scrollbar-width:thin;scrollbar-color:rgba(201,168,106,.3) transparent;
@@ -1960,7 +1990,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
 .desk-recap-item p,.desk-results p,.desk-metal p{margin:4px 0 0;font-size:var(--t-small);color:var(--ink-dim);line-height:1.55}
 .desk-cast,.desk-metal-context{display:flex;flex-wrap:wrap;gap:5px 7px;margin-top:8px}
 .desk-cast a{
-  display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;
+  display:inline-flex;align-items:center;padding:2px 9px;border-radius:var(--r-small);
   border:1px solid rgba(201,168,106,.24);background:rgba(201,168,106,.05);
   color:var(--gold-soft);text-decoration:none;font-size:12.5px;line-height:1.4;
   transition:border-color .16s var(--ease),background .16s var(--ease),color .16s var(--ease);
@@ -1988,13 +2018,13 @@ html:has(.reading-desk[open]){overflow-y:hidden}
 .desk-searchbox input::-webkit-search-cancel-button{display:none}
 .desk-clear-x{
   flex:none;width:26px;height:26px;display:inline-grid;place-items:center;padding:0;
-  border:0;border-radius:50%;background:rgba(201,168,106,.1);color:var(--muted);
+  border:0;border-radius:var(--r-small);background:rgba(201,168,106,.1);color:var(--muted);
   font-size:16px;line-height:1;cursor:pointer;transition:color .16s var(--ease),background .16s var(--ease);
 }
 .desk-clear-x:hover{color:var(--gold-soft);background:rgba(201,168,106,.2)}
 .desk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .desk-chips button{
-  padding:4px 10px;border:1px solid var(--line);border-radius:999px;
+  padding:4px 10px;border:1px solid var(--line);border-radius:var(--r-small);
   background:rgba(255,255,255,.02);color:var(--ink-dim);font:400 12.5px/1.2 var(--serif-text);
   cursor:pointer;transition:border-color .16s var(--ease),color .16s var(--ease),background .16s var(--ease);
 }
@@ -2009,10 +2039,11 @@ html:has(.reading-desk[open]){overflow-y:hidden}
   background:rgba(255,255,255,.012);text-decoration:none;color:inherit;
   transition:border-color .18s var(--ease),background .18s var(--ease);
 }
-.desk-result-card:hover{border-color:rgba(201,168,106,.45);background:rgba(201,168,106,.06)}
+.desk-results div.desk-result-card{display:block}
+a.desk-result-card:hover{border-color:rgba(201,168,106,.45);background:rgba(201,168,106,.06)}
 .desk-result-card img{
   width:46px;height:58px;object-fit:cover;padding:2px;background:#181411;
-  border:1px solid rgba(201,168,106,.32);border-radius:2px;
+  border:1px solid rgba(201,168,106,.32);border-radius:var(--r-small);
 }
 .desk-result-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .desk-result-name{font:600 1.08rem/1.2 var(--serif-display);color:var(--gold-soft)}
@@ -2057,12 +2088,8 @@ html:has(.reading-desk[open]){overflow-y:hidden}
 .desk-metal-context{gap:3px 9px;margin-top:auto;padding-top:9px;font-size:12.5px;color:var(--muted)}
 .desk-metal-context span{flex-basis:100%;font-size:12px;color:var(--faint)}
 
-@media (max-width:860px){
-  .desk-grid{grid-template-columns:minmax(0,1fr)}
-}
 @media (max-width:520px){
   .desk-head{padding-right:0}
-  .desk-eyebrow{padding-right:48px}
   .desk-fields{grid-template-columns:minmax(0,1fr)}
   .desk-format-row{grid-template-columns:minmax(0,1fr)}
   .desk-format-meta{grid-column:1}
@@ -2127,13 +2154,13 @@ html:has(.reading-desk[open]){overflow-y:hidden}
       <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M3 2h10v14l-5-3.5L3 16V2Z"/><path d="M6 5.5h4m-4 3h4"/></svg>
       <span>Reading Desk</span><b id="desk-nav-badge"></b>
     </button>
-    <button class="shield-pill" type="button" aria-label="Spoiler shield" aria-haspopup="dialog" aria-controls="sh">
-      <svg width="23" height="25" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 2 21 5.5V12c0 5.2-3.1 8.8-9 12-5.9-3.2-9-6.8-9-12V5.5Z"/>
-        <path d="M14.7 9.2C13.5 7.6 9.5 7.8 9.5 10c0 2.5 5.1 1.8 5.1 4.5 0 2.4-4.1 2.7-5.5.8" stroke-linecap="round"/>
-      </svg>
-    </button>
   </nav>
+  <button class="shield-pill" type="button" aria-label="Spoiler shield" aria-haspopup="dialog" aria-controls="sh">
+    <svg width="23" height="25" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2 21 5.5V12c0 5.2-3.1 8.8-9 12-5.9-3.2-9-6.8-9-12V5.5Z"/>
+      <path d="M14.7 9.2C13.5 7.6 9.5 7.8 9.5 10c0 2.5 5.1 1.8 5.1 4.5 0 2.4-4.1 2.7-5.5.8" stroke-linecap="round"/>
+    </svg>
+  </button>
   </div>
 </header>
 
@@ -3537,16 +3564,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
 <div class="desk-sheet-content">
   <header class="desk-head">
     <div class="desk-head-main">
-      <div class="eyebrow desk-eyebrow">
-        <svg width="20" height="20" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
-          <path d="m20 2 18 18-18 18L2 20Z" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
-          <path d="M13.5 11.5h13v18.5l-6.5-4.5-6.5 4.5V11.5Z" fill="#211a14" stroke="currentColor" stroke-width="1.4"/>
-          <path d="M17 15.5h6m-6 3.8h6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
-        <span>Field Ledger</span>
-      </div>
       <h2 id="desk-title">Reading Desk</h2>
-      <p class="desk-sub">Keep your place across editions, refresh the last chapters, and look up names without spoiling ahead.</p>
     </div>
     <div class="desk-head-actions">
       <button type="button" id="desk-shield-btn" class="desk-chip-btn" aria-haspopup="dialog">
@@ -3557,44 +3575,45 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     </div>
   </header>
 
-  <div class="desk-grid">
-    <section class="desk-panel desk-panel-mark" aria-labelledby="resume-title">
-      <span class="desk-kicker">Reading Place</span>
-      <h3 id="resume-title">Pick up where you left off</h3>
+  <div class="desk-views" role="group" aria-label="Reading Desk tools">
+    <button type="button" aria-controls="desk-progress" aria-pressed="true">Bookmark</button>
+    <button type="button" aria-controls="desk-catchup" aria-pressed="false">Recap</button>
+    <button type="button" aria-controls="desk-index" aria-pressed="false">Characters</button>
+  </div>
+    <section class="desk-panel desk-panel-mark" id="desk-progress" aria-label="Reading progress">
       <div id="desk-place" class="desk-place"></div>
-
-      <form id="desk-bookmark" class="desk-form">
-        <div class="desk-fields">
-          <label for="desk-chapter">
-            <span class="desk-field-label">Chapter</span>
-            <span class="desk-select">
-              <select id="desk-chapter" name="chapter" required><option value="">Choose a chapter</option></select>
-              <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </label>
-          <div>
-            <span class="desk-field-label" id="desk-point-label">Reading point</span>
-            <input type="hidden" name="point" value="scene">
-            <div class="desk-seg" role="radiogroup" aria-labelledby="desk-point-label">
-              <button type="button" class="desk-seg-btn" data-point="scene" role="radio" aria-checked="true">In progress</button>
-              <button type="button" class="desk-seg-btn" data-point="finished" role="radio" aria-checked="false">Finished</button>
+      <details class="desk-formats-drawer desk-edit" id="desk-edit">
+        <summary id="desk-edit-label">Set your bookmark</summary>
+        <form id="desk-bookmark" class="desk-form">
+          <div class="desk-fields">
+            <label for="desk-chapter">
+              <span class="desk-field-label">Chapter</span>
+              <span class="desk-select">
+                <select id="desk-chapter" name="chapter" required><option value="">Choose a chapter</option></select>
+                <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </label>
+            <div>
+              <span class="desk-field-label" id="desk-point-label">Reading point</span>
+              <input type="hidden" name="point" value="scene">
+              <div class="desk-seg" role="radiogroup" aria-labelledby="desk-point-label">
+                <button type="button" class="desk-seg-btn" data-point="scene" role="radio" aria-checked="true">In progress</button>
+                <button type="button" class="desk-seg-btn" data-point="finished" role="radio" aria-checked="false">Finished</button>
+              </div>
             </div>
           </div>
-        </div>
 
-        <label for="desk-scene">
-          <span class="desk-field-label">Scene marker <small>(optional)</small></span>
-          <input id="desk-scene" name="scene" maxlength="180" placeholder="e.g. Rooftop lesson with Kelsier">
-        </label>
-
-        <div class="desk-form-foot">
-          <button class="desk-btn-primary" type="submit">Save bookmark</button>
-          <label class="desk-sync-opt">
-            <input type="checkbox" id="desk-sync-shield" name="syncShield" checked>
-            <span>Sync Spoiler Shield to part</span>
-          </label>
-        </div>
-      </form>
+          <details class="desk-scene-editor">
+            <summary>Scene note</summary>
+            <input id="desk-scene" name="scene" aria-label="Scene note" maxlength="180" placeholder="e.g. Rooftop lesson with Kelsier">
+          </details>
+          <p class="desk-note" id="desk-shield-preview" aria-live="polite"></p>
+          <div class="desk-form-foot">
+            <button class="desk-btn-primary" type="submit">Save bookmark</button>
+            <button type="button" id="desk-clear" class="desk-btn-quiet">Clear bookmark</button>
+          </div>
+        </form>
+      </details>
 
       <details id="desk-formats-drawer" class="desk-formats-drawer">
         <summary>
@@ -3615,43 +3634,39 @@ html:has(.reading-desk[open]){overflow-y:hidden}
       <output class="desk-status" id="desk-save-status" role="status"></output>
     </section>
 
-    <div class="desk-stack">
-      <section class="desk-panel desk-panel-recap" aria-labelledby="recap-title">
-        <div class="desk-panel-head">
-          <div>
-            <span class="desk-kicker">Catch Up</span>
-            <h3 id="recap-title">30-second recap</h3>
+    <section hidden id="desk-catchup" class="desk-panel desk-panel-recap" aria-labelledby="recap-title">
+      <div class="desk-panel-head">
+        <div>
+          <span class="desk-kicker">Catch Up</span>
+          <h3 id="recap-title">30-second recap</h3>
+        </div>
+        <div id="desk-recap-controls" class="desk-recap-controls" hidden>
+          <div class="desk-mini-seg" role="group" aria-label="Recap scope">
+            <button type="button" data-recap-mode="recent" aria-pressed="true">Last 2</button>
+            <button type="button" data-recap-mode="part" aria-pressed="false">This part</button>
           </div>
-          <div id="desk-recap-controls" class="desk-recap-controls" hidden>
-            <div class="desk-mini-seg" role="group" aria-label="Recap scope">
-              <button type="button" data-recap-mode="recent" aria-pressed="true">Last 2</button>
-              <button type="button" data-recap-mode="part" aria-pressed="false">This part</button>
-            </div>
-            <div class="desk-step-btns" id="desk-recap-steps">
-              <button type="button" id="desk-recap-prev" class="desk-icon-btn" aria-label="Earlier chapters" title="Earlier chapters">&#8592;</button>
-              <button type="button" id="desk-recap-next" class="desk-icon-btn" aria-label="Later chapters" title="Later chapters">&#8594;</button>
-            </div>
+          <div class="desk-step-btns" id="desk-recap-steps">
+            <button type="button" id="desk-recap-prev" class="desk-icon-btn" aria-label="Earlier chapters" title="Earlier chapters">&#8592;</button>
+            <button type="button" id="desk-recap-next" class="desk-icon-btn" aria-label="Later chapters" title="Later chapters">&#8594;</button>
           </div>
         </div>
-        <div id="desk-shield-banner" class="desk-shield-banner" hidden></div>
-        <div id="desk-recap" class="desk-recap" aria-live="polite"></div>
-      </section>
+      </div>
+      <div id="desk-recap" class="desk-recap" aria-live="polite"></div>
+    </section>
 
-      <section class="desk-panel desk-panel-lookup" aria-labelledby="lookup-title">
-        <span class="desk-kicker">Spoiler-Safe Index</span>
-        <h3 id="lookup-title">Who was that?</h3>
-        <label class="desk-lookup-label" for="desk-lookup">Name, nickname, role, or phonetic spelling</label>
-        <div class="desk-searchbox">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5" stroke="#c9a86a" stroke-width="1.25"/><path d="M10.6 10.6 14.5 14.5" stroke="#c9a86a" stroke-width="1.25"/></svg>
-          <input id="desk-lookup" type="search" autocomplete="off" placeholder="Try Kel, Say-zed or Valette">
-          <button type="button" id="desk-lookup-clear" class="desk-clear-x" aria-label="Clear lookup" hidden>&#215;</button>
-        </div>
-        <div id="desk-lookup-chips" class="desk-chips" aria-label="Quick character lookups"></div>
-        <p id="desk-lookup-status" class="desk-note" role="status"></p>
-        <ul id="desk-lookup-results" class="desk-results"></ul>
-      </section>
-    </div>
-  </div>
+    <section hidden id="desk-index" class="desk-panel desk-panel-lookup" aria-labelledby="lookup-title">
+      <span class="desk-kicker">Spoiler-Safe Index</span>
+      <h3 id="lookup-title">Who was that?</h3>
+      <label class="desk-lookup-label" for="desk-lookup">Name, nickname, role, or phonetic spelling</label>
+      <div class="desk-searchbox">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5" stroke="#c9a86a" stroke-width="1.25"/><path d="M10.6 10.6 14.5 14.5" stroke="#c9a86a" stroke-width="1.25"/></svg>
+        <input id="desk-lookup" type="search" autocomplete="off" placeholder="Try Kel, Say-zed or Valette">
+        <button type="button" id="desk-lookup-clear" class="desk-clear-x" aria-label="Clear lookup" hidden>&#215;</button>
+      </div>
+      <div id="desk-lookup-chips" class="desk-chips" aria-label="Quick character lookups"></div>
+      <p id="desk-lookup-status" class="desk-note" role="status"></p>
+      <ul id="desk-lookup-results" class="desk-results"></ul>
+    </section>
 </div>
 </dialog>
 
@@ -4103,7 +4118,12 @@ html:has(.reading-desk[open]){overflow-y:hidden}
   toTop.className = "to-top";
   toTop.setAttribute("aria-label", "Back to the top");
   toTop.innerHTML = '<svg width="14" height="18" viewBox="0 0 14 18" fill="none" aria-hidden="true"><path d="M7 17V3M7 3 2 8M7 3l5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  $(".tbar-inner").appendChild(toTop);
+  var mobileTools = window.matchMedia("(max-width:850px)");
+  function placeTopButton() {
+    $(mobileTools.matches ? ".reader-nav" : ".tbar-inner").appendChild(toTop);
+  }
+  mobileTools.addEventListener("change", placeTopButton);
+  placeTopButton();
   toTop.addEventListener("click", function (e) {
     window.scrollTo({ top: 0, behavior: e.detail > 0 && !reduce ? "smooth" : "instant" });
   });
@@ -4117,7 +4137,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
       var max = document.documentElement.scrollHeight - window.innerHeight;
       var p = max > 4 ? Math.min(1, Math.max(0, y / max)) : 0;
       if (prog) prog.style.transform = "scaleX(" + p.toFixed(4) + ")";
-      toTop.classList.toggle("on", y > 760 && y < max - 280);
+      toTop.classList.toggle("on", y > 760);
       ticking = false;
     });
   }
@@ -4547,11 +4567,11 @@ html:has(.reading-desk[open]){overflow-y:hidden}
       '<button class="sh-x" type="button" data-sh="close" aria-label="Close the spoiler shield">&#215;</button>' +
       '<span class="sh-eyebrow">Spoiler protection</span>' +
       '<h2 class="sh-title" id="sh-title">The Spoiler Shield</h2>' +
-      '<p class="sh-copy">Set the last part you have finished. Dossiers and glossary entries from later parts stay ' +
-        'sealed on this device until you move the mark.</p>' +
+      '<p class="sh-copy">Choose the last part you finished. Saving moves your bookmark to its end. For a chapter within a part, use the Reading Desk.</p>' +
       '<p class="sh-ctx" id="sh-ctx"></p>' +
       '<div class="sh-lvls" id="sh-lvls" role="radiogroup" aria-label="Reading progress"></div>' +
-      '<button class="sh-done" type="button" data-sh="close">Done</button>' +
+      '<p class="desk-note" id="sh-preview" aria-live="polite"></p>' +
+      '<button class="sh-done" type="button" data-sh="save">Done</button>' +
     '</div>';
   document.body.appendChild(sh);
 
@@ -4559,6 +4579,16 @@ html:has(.reading-desk[open]){overflow-y:hidden}
   var ctxEl = $("#sh-ctx", sh);
   var listEl = $("#sh-lvls", sh);
   var rows = [];
+  var pendingLevel = null;
+  var progress;
+  function previewLevel(next) {
+    pendingLevel = next;
+    rows.forEach(function (row, index) {
+      row.setAttribute("aria-checked", String(index === (next ?? level)));
+    });
+    $("#sh-preview").textContent = progress.preview(next);
+    $(".sh-done", sh).textContent = next === null ? "Done" : "Save progress";
+  }
 
   LV.forEach(function (name, i) {
     var b = document.createElement("button");
@@ -4575,8 +4605,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     n.textContent = c ? c + " sealed" : "all open";
     b.appendChild(k); b.appendChild(s); b.appendChild(n);
     b.addEventListener("click", function (e) {
-      if (level === i) return;
-      apply(i);
+      previewLevel(i);
       if (e.detail > 0 && allowShieldMotion.matches && b.animate) {
         if (levelPulse) levelPulse.cancel();
         levelPulse = b.animate(
@@ -4674,6 +4703,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     setCtx(ctx || null);
     if (openFlag) return;
     openFlag = true;
+    previewLevel(null);
     afterClose = onClose;
     lastFocus = document.activeElement;
     sh.setAttribute("aria-hidden", "false");
@@ -4706,6 +4736,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     var t = e.target.closest ? e.target.closest("[data-sh]") : null;
     if (!t) return;
     e.preventDefault();
+    if (t.dataset.sh === "save" && pendingLevel !== null) progress.save(pendingLevel);
     closeSh();
   });
 
@@ -4739,7 +4770,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     grip.addEventListener("lostpointercapture", end);
   }
 
-  var shieldButton = $(".reader-nav .shield-pill");
+  var shieldButton = $(".tbar .shield-pill");
   shieldButton.addEventListener("click", function (e) { openSh(null, e.detail > 0); });
 
   /* ---------- tapping sealed things explains itself ---------- */
@@ -4765,7 +4796,12 @@ html:has(.reading-desk[open]){overflow-y:hidden}
 
   window.__SHIELD__ = {
     getLevel: function () { return level; },
+    bindProgress: function (controller) { progress = controller; },
     setLevel: function (next) {
+      var n = Number(next);
+      if (Number.isInteger(n) && n >= 0 && n <= 5 && n !== level) progress.save(n);
+    },
+    showThrough: function (next) {
       var n = Number(next);
       if (Number.isInteger(n) && n >= 0 && n <= 5 && n !== level) apply(n);
     },
@@ -4927,7 +4963,8 @@ html:has(.reading-desk[open]){overflow-y:hidden}
   const chapterInput = form.elements.chapter;
   const pointInput = form.elements.point;
   const sceneInput = form.elements.scene;
-  const syncInput = get("desk-sync-shield");
+  const editor = get("desk-edit");
+  const clearBookmark = get("desk-clear");
   const segButtons = [...form.querySelectorAll(".desk-seg-btn")];
   const lookup = get("desk-lookup");
   const lookupClear = get("desk-lookup-clear");
@@ -4948,7 +4985,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
   const recapPrev = get("desk-recap-prev");
   const recapNext = get("desk-recap-next");
   const recapModeBtns = [...document.querySelectorAll("[data-recap-mode]")];
-  const shieldBanner = get("desk-shield-banner");
+
 
   let recapMode = "recent";
   let recapOffset = 0;
@@ -4981,7 +5018,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
   }
 
   function readState() {
-    const state = { bookmark: null, positions: {}, furthest: -1, syncShield: true };
+    const state = { bookmark: null, positions: {}, furthest: -1, scenes: {} };
     try {
       const data = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
       if (validChapter(data.bookmark?.chapter)) {
@@ -4992,7 +5029,10 @@ html:has(.reading-desk[open]){overflow-y:hidden}
         };
       }
       if (validChapter(data.furthest)) state.furthest = data.furthest;
-      if (typeof data.syncShield === "boolean") state.syncShield = data.syncShield;
+      for (const [index, note] of Object.entries(data.scenes || {})) {
+        if (validChapter(Number(index)) && typeof note === "string") state.scenes[index] = note.slice(0, 180);
+      }
+      if (state.bookmark?.scene) state.scenes[state.bookmark.chapter] = state.bookmark.scene;
       for (const { id } of formats) {
         const marker = data.positions?.[id];
         if (validChapter(marker?.chapter) && typeof marker.value === "string" && marker.value.trim()) {
@@ -5032,26 +5072,40 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     return partEnds[shieldLevel()] ?? 39;
   }
 
-  function bookmarkThrough() {
-    const mark = records.bookmark;
+  function bookmarkThrough(mark = records.bookmark) {
     return mark ? (mark.finished ? mark.chapter : mark.chapter - 1) : -1;
   }
 
-  function recapThrough() {
-    return records.bookmark ? Math.min(bookmarkThrough(), shieldEnd()) : -1;
+  // Full dossiers are grouped by part. Recaps use the finer chapter boundary.
+  function completedPart(mark) {
+    const through = bookmarkThrough(mark);
+    return Math.max(0, partEnds.filter(end => end <= through).length - 1);
   }
 
   function effectiveThrough() {
-    return records.bookmark ? Math.min(bookmarkThrough(), shieldEnd()) : shieldEnd();
+    if (!records.bookmark || shieldLevel() < completedPart(records.bookmark)) return shieldEnd();
+    return bookmarkThrough();
+  }
+
+  function updatePreview() {
+    const value = chapterInput.value;
+    const mark = {chapter: Number(value), finished: pointInput.value === "finished"};
+    const lvl = completedPart(mark);
+    get("desk-shield-preview").textContent = value === ""
+      ? "The shield follows your bookmark. Full profiles unlock after each part."
+      : "Guide open through " + partMeta[lvl].name + ". " + (lvl < 5
+        ? "Finish " + chapterLabel(partEnds[lvl + 1]) + " to unlock " + partMeta[lvl + 1].name + "."
+        : "All parts unlocked.");
   }
 
   function visibleCharacter(person, through) {
-    return person && person.profile[0] <= through && !person.card.classList.contains("sealed");
+    return person && person.profile[0] <= through;
   }
 
   function dossier(id, label) {
     const person = characterIndex.get(id);
     if (!person) return make("span", label || id);
+    if (person.card.classList.contains("sealed")) return make("span", label || person.title.split(" (")[0]);
     const link = make("a", label || person.title, "desk-link");
     link.href = "#" + person.card.id;
     link.dataset.target = person.card.id;
@@ -5076,22 +5130,26 @@ html:has(.reading-desk[open]){overflow-y:hidden}
       setPointUI("scene");
       sceneInput.value = "";
     }
-    syncInput.checked = records.syncShield;
+    updatePreview();
+    editor.open = !records.bookmark;
+    sceneInput.closest("details").open = Boolean(sceneInput.value);
   }
 
-  function applyBookmarkChange(nextBookmark, message, resetOffset) {
+  function applyBookmarkChange(nextBookmark, message) {
     records.bookmark = nextBookmark;
     if (nextBookmark) {
       const done = bookmarkThrough();
       records.furthest = done >= 0 ? Math.max(records.furthest, done) : records.furthest;
-      if (records.syncShield && window.__SHIELD__) {
-        window.__SHIELD__.setLevel(partForChapter(nextBookmark.chapter));
-      }
+      if (nextBookmark.scene) records.scenes[nextBookmark.chapter] = nextBookmark.scene;
+      else delete records.scenes[nextBookmark.chapter];
+      window.__SHIELD__.showThrough(completedPart(nextBookmark));
     } else {
       records.positions = {};
+      records.scenes = {};
+      window.__SHIELD__.showThrough(0);
       records.furthest = -1;
     }
-    if (resetOffset !== false) recapOffset = 0;
+    recapOffset = 0;
     syncFormFromBookmark();
     saveState(message);
     renderBookmark();
@@ -5102,6 +5160,10 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     const mark = records.bookmark;
     const place = get("desk-place");
     place.replaceChildren();
+    place.hidden = !mark;
+    clearBookmark.hidden = !mark;
+    formatsDrawer.hidden = !mark;
+    get("desk-edit-label").textContent = mark ? "Edit bookmark" : "Set your bookmark";
 
     if (mark) {
       const partIdx = partForChapter(mark.chapter);
@@ -5157,50 +5219,26 @@ html:has(.reading-desk[open]){overflow-y:hidden}
 
       const actions = make("div", "", "desk-place-actions");
       if (!mark.finished) {
-        const btn = make("button", "Mark " + shortChapterLabel(mark.chapter) + " finished", "desk-btn-ghost");
+        const btn = make("button", "Finish " + shortChapterLabel(mark.chapter), "desk-btn-primary");
         btn.type = "button";
         btn.dataset.deskAct = "finish";
         actions.append(btn);
       } else if (mark.chapter < chapters.length - 1) {
-        const btn = make("button", "Begin " + shortChapterLabel(mark.chapter + 1), "desk-btn-ghost");
+        const btn = make("button", "Begin " + shortChapterLabel(mark.chapter + 1), "desk-btn-primary");
         btn.type = "button";
         btn.dataset.deskAct = "next";
         actions.append(btn);
       }
       if (mark.chapter > 0 || mark.finished) {
-        const prevBtn = make("button", "← Prev", "desk-btn-quiet");
+        const prevBtn = make("button", mark.finished ? "Undo finish" : "Previous chapter", "desk-btn-quiet");
         prevBtn.type = "button";
         prevBtn.dataset.deskAct = "prev";
         actions.append(prevBtn);
       }
-      const clearBtn = make("button", "Clear", "desk-btn-quiet");
-      clearBtn.type = "button";
-      clearBtn.dataset.deskAct = "clear";
-      actions.append(clearBtn);
-
-      if (records.furthest >= 0) {
+      if (records.furthest > bookmarkThrough()) {
         actions.append(make("span", "Furthest: " + shortChapterLabel(records.furthest), "desk-place-foot"));
       }
       place.append(actions);
-    } else {
-      place.append(
-        make("p", "No bookmark saved yet.", "desk-empty-title"),
-        make("p", "Choose your current chapter below—or start at a part boundary—to track editions and tailor recaps.", "desk-note")
-      );
-      const presets = make("div", "", "desk-presets");
-      for (const [label, ch, fin] of [
-        ["Prologue", 0, false],
-        ["Start of Part Two", 9, false],
-        ["Start of Part Three", 16, false],
-        ["Start of Part Four", 26, false]
-      ]) {
-        const btn = make("button", label, "desk-preset-btn");
-        btn.type = "button";
-        btn.dataset.presetChapter = String(ch);
-        btn.dataset.presetFinished = fin ? "1" : "0";
-        presets.append(btn);
-      }
-      place.append(presets);
     }
 
     deskBadge.textContent = mark ? shortChapterLabel(mark.chapter) : "";
@@ -5231,7 +5269,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
       : "Save a chapter bookmark above to attach edition positions.";
     formatsHint.textContent = savedCount
       ? savedCount + " saved"
-      : "Ebook · Audiobook · GraphicAudio";
+      : "Pages and timestamps";
   }
 
   function renderShieldChip() {
@@ -5248,29 +5286,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     recap.classList.remove("scrollable");
 
     const mark = records.bookmark;
-    const lvl = shieldLevel();
-    const markPart = mark ? partForChapter(mark.chapter) : -1;
-    if (mark && markPart > lvl) {
-      shieldBanner.hidden = false;
-      shieldBanner.replaceChildren();
-      const msg = make("span");
-      msg.append(
-        document.createTextNode("Spoiler Shield is set to "),
-        make("strong", partMeta[lvl].name),
-        document.createTextNode(", capping recaps and lookups at " + chapterLabel(shieldEnd()) + ".")
-      );
-      const raiseBtn = make("button", "Raise shield to " + partMeta[markPart].name, "desk-btn-ghost");
-      raiseBtn.type = "button";
-      raiseBtn.addEventListener("click", () => {
-        if (window.__SHIELD__) window.__SHIELD__.setLevel(markPart);
-      });
-      shieldBanner.append(msg, raiseBtn);
-    } else {
-      shieldBanner.hidden = true;
-      shieldBanner.replaceChildren();
-    }
-
-    const through = recapThrough();
+    const through = mark ? effectiveThrough() : -1;
     recapControls.hidden = through < 0;
     if (through < 0) {
       recap.append(make("p", mark
@@ -5335,7 +5351,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
   }
 
   function lookupScore(query, person, through, strictOnly) {
-    const aliases = person.profile[2] || (person.title.includes("(")
+    const aliases = person.profile[2] || (!person.card.classList.contains("sealed") && person.title.includes("(")
       ? person.title.split("(")[1].replace(")", "") : "");
     const candidates = [person.title.split(" (")[0], ...aliases.split(",")];
     if (person.card.id === "c-vin" && through >= 9) candidates.push("Lady Valette", "Valette Renoux", "Valette");
@@ -5349,7 +5365,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     const comparable = labels.flatMap((label) => [label, ...label.split(" ")]);
     const nearest = Math.min(...comparable.map((label) => distance(query.replaceAll(" ", ""), label.replaceAll(" ", ""))));
     if (query.length >= 4 && nearest <= (query.length >= 6 ? 2 : 1)) return 3 + nearest;
-    const roleNorm = normalize(person.role);
+    const roleNorm = normalize(person.card.classList.contains("sealed") ? person.profile[1] : person.role);
     if (roleNorm && requested.every((word) => roleNorm.includes(word))) return 6;
     return Infinity;
   }
@@ -5430,9 +5446,12 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     feedback.textContent = hits.length + (hits.length === 1 ? " match " : " matches ") + scopeNote + ".";
     for (const { person } of hits) {
       const listItem = make("li");
-      const link = make("a", "", "desk-result-card");
-      link.href = "#" + person.card.id;
-      link.dataset.target = person.card.id;
+      const sealed = person.card.classList.contains("sealed");
+      const link = make(sealed ? "div" : "a", "", "desk-result-card");
+      if (!sealed) {
+        link.href = "#" + person.card.id;
+        link.dataset.target = person.card.id;
+      }
 
       const image = make("img");
       image.src = person.card.querySelector(".portrait img").src;
@@ -5443,13 +5462,18 @@ html:has(.reading-desk[open]){overflow-y:hidden}
       const description = make("div");
       const head = make("div", "", "desk-result-head");
       head.append(
-        make("span", person.title, "desk-result-name"),
+        make("span", sealed ? person.title.split(" (")[0] : person.title, "desk-result-name"),
         make("span", partMeta[person.part]?.name || "", "desk-result-part")
       );
       description.append(head, make("p", person.profile[1]));
       if (person.profile[3]) description.append(make("p", "Say it: " + person.profile[3], "desk-pronunciation"));
 
-      link.append(image, description, make("span", "→", "desk-result-arrow"));
+      if (sealed) {
+        description.append(make("p", "Full profile opens after " + partMeta[person.part].name + ".", "desk-note"));
+        link.append(description);
+      } else {
+        link.append(image, description, make("span", "→", "desk-result-arrow"));
+      }
       listItem.append(link);
       results.append(listItem);
     }
@@ -5462,15 +5486,14 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     panel.replaceChildren();
 
     const through = effectiveThrough();
-    const visible = metals.filter(([id, , , , , unlock]) => unlock <= through &&
-      !glossaryIndex.get(id)?.classList.contains("sealed"));
+    const visible = metals.filter(([, , , , , unlock]) => unlock <= through);
 
     count.textContent = visible.length + " of " + metals.length + " revealed";
     if (through < 0) {
-      note.textContent = "Metals unlock as you read past Chapter 7 or raise the Spoiler Shield.";
+      note.textContent = "Finish Chapter 7 to reveal the first metals.";
     } else if (visible.length) {
       note.textContent = records.bookmark
-        ? "Unlocked through " + chapterLabel(through) + " (matched to your bookmark and Spoiler Shield)."
+        ? "Unlocked through " + chapterLabel(through) + "."
         : "Showing metals allowed by your Spoiler Shield (" + (shieldLevel() >= 5 ? "Full book" : partMeta[shieldLevel()].name) + ").";
     } else {
       note.textContent = "Allomantic metals begin appearing in Chapter 7 of Part One.";
@@ -5481,8 +5504,10 @@ html:has(.reading-desk[open]){overflow-y:hidden}
       const heading = make("h4");
       const icon = glossaryIndex.get(id)?.querySelector("svg.i")?.cloneNode(true) || make("span", symbol, "desk-metal-symbol");
       icon.setAttribute("aria-hidden", "true");
-      const term = glossaryIndex.has(id) ? make("button", name, "desk-link") : make("span", name);
-      if (glossaryIndex.has(id)) {
+      const entry = glossaryIndex.get(id);
+      const unlocked = entry && !entry.classList.contains("sealed");
+      const term = unlocked ? make("button", name, "desk-link") : make("span", name);
+      if (unlocked) {
         term.type = "button";
         term.dataset.g = id;
       }
@@ -5502,6 +5527,12 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     }
   }
 
+  const starts = document.createElement("optgroup");
+  starts.label = "Jump to a part";
+  for (const part of partMeta.slice(1)) {
+    starts.append(new Option("Start of " + part.name, "start-" + part.start));
+  }
+  chapterInput.append(starts);
   for (const part of partMeta) {
     const group = document.createElement("optgroup");
     group.label = part.label;
@@ -5553,28 +5584,35 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     let changed = 0;
     for (const field of positionFields) {
       const value = field.input.value.trim();
+      if (value === (records.positions[field.format.id]?.value || "")) continue;
+      changed++;
       if (value) {
         records.positions[field.format.id] = { chapter: records.bookmark.chapter, value };
-        changed++;
       } else {
         delete records.positions[field.format.id];
       }
     }
-    saveState(changed ? "Edition positions saved for " + chapterLabel(records.bookmark.chapter) + "." : "Edition positions cleared.");
+    saveState(changed ? "Edition positions saved for " + chapterLabel(records.bookmark.chapter) + "." : "Edition positions unchanged.");
     renderBookmark();
   });
 
   for (const btn of segButtons) {
-    btn.addEventListener("click", () => setPointUI(btn.dataset.point));
+    btn.addEventListener("click", () => { setPointUI(btn.dataset.point); updatePreview(); });
   }
 
-  syncInput.addEventListener("change", () => {
-    records.syncShield = syncInput.checked;
-    if (records.syncShield && records.bookmark && window.__SHIELD__) {
-      window.__SHIELD__.setLevel(partForChapter(records.bookmark.chapter));
+  chapterInput.addEventListener("change", () => {
+    if (chapterInput.value.startsWith("start-")) {
+      chapterInput.value = chapterInput.value.slice(6);
+      setPointUI("scene");
     }
-    saveState(records.syncShield ? "Spoiler Shield synced to bookmark." : "Spoiler Shield unlinked from bookmark.");
-    renderReadingContext();
+    sceneInput.value = records.scenes[chapterInput.value] || "";
+    sceneInput.closest("details").open = Boolean(sceneInput.value);
+    updatePreview();
+  });
+  clearBookmark.addEventListener("click", () => {
+    if (window.confirm("Clear your bookmark, scene notes and edition positions? The shield will return to the Prologue.")) {
+      applyBookmarkChange(null, "Bookmark cleared.");
+    }
   });
 
   form.addEventListener("submit", (event) => {
@@ -5582,7 +5620,6 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     const chapter = chapterInput.value === "" ? -1 : Number(chapterInput.value);
     if (!validChapter(chapter)) return;
     const finished = pointInput.value === "finished";
-    records.syncShield = syncInput.checked;
     applyBookmarkChange(
       { chapter, finished, scene: sceneInput.value.trim() },
       "Saved: " + chapterLabel(chapter) + (finished ? " finished." : " in progress.")
@@ -5590,14 +5627,6 @@ html:has(.reading-desk[open]){overflow-y:hidden}
   });
 
   get("desk-place").addEventListener("click", (event) => {
-    const preset = event.target.closest("[data-preset-chapter]");
-    if (preset) {
-      const ch = Number(preset.dataset.presetChapter);
-      const fin = preset.dataset.presetFinished === "1";
-      applyBookmarkChange({ chapter: ch, finished: fin, scene: "" }, "Bookmark set to " + chapterLabel(ch) + ".");
-      return;
-    }
-
     const fmtBtn = event.target.closest("[data-open-format]");
     if (fmtBtn) {
       formatsDrawer.open = true;
@@ -5618,7 +5647,7 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     } else if (act === "next" && mark.chapter < chapters.length - 1) {
       const nextCh = mark.chapter + 1;
       applyBookmarkChange(
-        { chapter: nextCh, finished: false, scene: "" },
+        { chapter: nextCh, finished: false, scene: records.scenes[nextCh] || "" },
         "Moved to " + chapterLabel(nextCh) + "."
       );
     } else if (act === "prev") {
@@ -5630,12 +5659,10 @@ html:has(.reading-desk[open]){overflow-y:hidden}
       } else if (mark.chapter > 0) {
         const prevCh = mark.chapter - 1;
         applyBookmarkChange(
-          { chapter: prevCh, finished: true, scene: "" },
+          { chapter: prevCh, finished: true, scene: records.scenes[prevCh] || "" },
           "Stepped back to " + chapterLabel(prevCh) + " finished."
         );
       }
-    } else if (act === "clear") {
-      applyBookmarkChange(null, "Reading bookmark cleared.");
     }
   });
 
@@ -5655,10 +5682,20 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     renderRecap();
   });
 
+  const viewButtons = [...desk.querySelectorAll(".desk-views button")];
+  function showView(selected) {
+    for (const button of viewButtons) {
+      button.setAttribute("aria-pressed", String(button === selected));
+      get(button.getAttribute("aria-controls")).hidden = button !== selected;
+    }
+    deskContent.scrollTop = 0;
+  }
+  viewButtons.forEach(button => button.addEventListener("click", () => showView(button)));
   for (const opener of document.querySelectorAll("[data-open-desk]")) {
     opener.addEventListener("click", () => {
       opener.focus({ preventScroll: true });
-      deskContent.scrollTop = 0;
+      status.textContent = "";
+      showView(viewButtons[0]);
       desk.showModal();
     });
   }
@@ -5714,11 +5751,22 @@ html:has(.reading-desk[open]){overflow-y:hidden}
     renderMetals();
   }
 
-  document.addEventListener("readingprogresschange", () => {
-    recapOffset = 0;
-    renderReadingContext();
+  window.__SHIELD__.bindProgress({
+    preview(index) {
+      const current = records.bookmark;
+      if (index === null) return current
+        ? "Bookmark · " + chapterLabel(current.chapter) + (current.finished ? " finished" : " in progress")
+        : "No chapter bookmarked yet.";
+      return "New bookmark · " + chapterLabel(partEnds[index]) + " finished";
+    },
+    save(index) {
+      const chapter = partEnds[index];
+      applyBookmarkChange({ chapter, finished: true, scene: records.scenes[chapter] || "" },
+        "Saved " + chapterLabel(chapter) + " as finished.");
+    }
   });
-
+  // Keep a stricter legacy shield until the next deliberate progress change.
+  if (records.bookmark) window.__SHIELD__.showThrough(Math.min(shieldLevel(), completedPart(records.bookmark)));
   syncFormFromBookmark();
   renderBookmark();
   renderReadingContext();
