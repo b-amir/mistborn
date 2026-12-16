@@ -484,20 +484,34 @@ section{scroll-margin-top:90px}
 .g-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(24px,5vw,64px);align-items:end}
 .g-head h2{font-size:var(--t-head);line-height:1.02}
 .g-head p{color:var(--muted);font-size:16px;max-width:42ch}
-.g-tools{display:flex;align-items:center;gap:clamp(16px,3vw,36px);flex-wrap:wrap;margin-top:clamp(30px,4vw,44px)}
-.g-tools .searchbox{flex:1 1 300px;min-width:220px;max-width:340px}
-.g-index{margin-top:clamp(22px,3vw,30px)}
-.g-group{border-top:1px solid var(--line-soft);padding:15px 0 8px}
-.g-group:first-child{border-top:0;padding-top:0}
-.g-group-h{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
-  font:500 10.5px/1.4 var(--serif-text);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0}
-.g-group-h em{font-style:normal;font-size:9px;letter-spacing:.14em;color:var(--faint)}
-.g-terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));
-  gap:0 clamp(14px,2.4vw,26px);margin-top:4px}
+.g-tools{display:flex;align-items:center;gap:16px;margin-top:clamp(30px,4vw,44px)}
+.g-tools .searchbox{flex:1;min-width:0;max-width:390px}
+#gcats{background:transparent;color:var(--ink-dim);border:0;font:400 16px var(--serif-text);
+  height:44px;cursor:pointer;color-scheme:dark;max-width:100%}
+.g-tools .count{margin-left:auto;font-size:15px;color:var(--muted)}
+#gexpand{background:none;border:0;color:var(--gold);font:500 15px var(--serif-text);min-height:44px;cursor:pointer}
+#gexpand:hover{color:var(--gold-soft)}
+.g-index{margin-top:20px}
+.g-group{border-top:1px solid var(--line-soft)}
+.g-group:last-child{border-bottom:1px solid var(--line-soft)}
+.g-group-h{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:17px 4px;
+  font:500 22px/1.2 var(--serif-display);color:var(--ink-dim);transition:color .2s}
+.g-group-h::-webkit-details-marker{display:none}
+.g-group-h:hover,.g-group[open] .g-group-h{color:var(--gold-soft)}
+.g-group-h svg{color:var(--gold)}
+.g-group-h em{font:italic 400 16px var(--serif-display);color:var(--muted)}
+.g-group-h::after{content:"";width:8px;height:8px;margin:0 6px 4px auto;
+  border:solid var(--gold);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .28s var(--ease-out)}
+.g-group[open] .g-group-h::after{transform:translateY(4px) rotate(225deg)}
+.g-terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;padding:0 0 22px 33px}
+@media (prefers-reduced-motion:no-preference){
+  .g-group[open] .g-terms{animation:reader-reveal .28s var(--ease-out) both}
+}
+@media(max-width:860px){.g-terms{grid-template-columns:repeat(2,minmax(0,1fr));padding-left:0}}
 .g-item{
   display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;
   padding:9px 0;font:500 17px/1.3 var(--serif-display);color:var(--ink-dim);
-  border-bottom:1px solid rgba(201,168,106,.075);
+  min-height:44px;
   transition:color .16s var(--ease),border-color .16s var(--ease);
 }
 .g-item:hover,.g-item:focus-visible{color:var(--gold-soft);border-bottom-color:rgba(201,168,106,.38)}
@@ -551,8 +565,8 @@ section{scroll-margin-top:90px}
   background:#151210;border:1px solid rgba(201,168,106,.5);transform:rotate(45deg);pointer-events:none}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .m-close{
-  position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:var(--r);
-  background:none;color:var(--muted);font:400 26px/1 var(--serif-display);cursor:pointer;
+  position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:var(--r);
+  display:grid;place-items:center;padding:0;background:none;color:var(--muted);cursor:pointer;
   transition:color .18s var(--ease),background .18s var(--ease);
 }
 .m-close:hover{color:var(--gold-soft);background:rgba(201,168,106,.09)}
@@ -637,11 +651,11 @@ section{scroll-margin-top:90px}
   .panorama{margin-top:20px}
   .panorama svg{height:82px}
   .panorama-caption{padding:7px var(--gut) 0;font-size:10px;line-height:1.5}
-  .g-tools{margin-top:18px;gap:12px}
+  .g-tools{margin-top:18px}
   .g-grid{margin-top:16px}
   .g-index{margin-top:14px}
-  .g-group{padding:12px 0 6px}
-  .g-terms{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+  .g-group-h{font-size:20px;padding:14px 0}
+  .g-terms{gap:0 16px;padding-bottom:14px}
   .g-item{padding:9px 0;font-size:16px;overflow-wrap:anywhere}
   .hero-frame{inset:9px}
   .glossary{margin-top:58px}
@@ -906,12 +920,12 @@ section{scroll-margin-top:90px}
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
   }
 
-  /* glossary tools: search, chips, count on its own quiet line */
-  .g-tools{display:grid;grid-template-columns:1fr;gap:12px}
-  .g-tools .searchbox{max-width:none !important}
-  .g-tools .count{grid-column:1;grid-row:auto;justify-self:start;margin:2px 0 8px 1px;font-size:10.5px}
-  .g-tools .chips{margin-top:2px}
-
+  .g-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+  .g-tools .searchbox{grid-column:1/-1;max-width:none}
+  .g-tools .count{grid-column:1/-1;grid-row:3;text-align:left;margin:0;font-size:14px}
+  #gcats{justify-self:start}
+  #gexpand{grid-column:2;grid-row:2}
+  .g-index{margin-top:8px}
   /* the glossary arrives as a sheet on a phone */
   .modal-wrap{align-items:flex-end;padding:0}
   .modal{
@@ -934,7 +948,7 @@ section{scroll-margin-top:90px}
     content:"";position:absolute;top:9px;left:50%;width:38px;height:3px;margin-left:-19px;
     border-radius:3px;background:rgba(201,168,106,.3);
   }
-  .m-close{z-index:2;top:4px;right:4px}
+  .m-close{z-index:2;top:10px;right:10px}
   .m-title{padding-right:38px}
   @keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
   @keyframes bdIn{from{opacity:0}to{opacity:1}}
@@ -1388,18 +1402,15 @@ html,body{overflow-x:clip}
    ============================================================ */
 .m-art{display:flex;justify-content:center;margin:0 0 17px}
 .artifact{
-  width:clamp(152px,44vw,192px);
+  width:clamp(146px,42vw,174px);
   aspect-ratio:116 / 96;
   color:var(--tint,var(--gold));
   background:radial-gradient(ellipse at center,var(--tint-soft,rgba(201,168,106,.18)),transparent 72%);
+  filter:drop-shadow(0 5px 5px #0007);
   animation:artIn .55s var(--ease-out) both;
 }
 .artifact svg{display:block;width:100%;height:100%}
-.art-surface{fill:#211a16;stroke-width:1;stroke-opacity:.72}
-.art-engraving{stroke-width:1;stroke-opacity:.47}
-.art-ring{stroke-width:1;stroke-opacity:.56}
-.art-inlay{fill:currentColor;stroke:none;opacity:.9}
-.art-mark{stroke-width:1.05}
+.art-mark{transition-property:none;stroke-width:1.05;filter:drop-shadow(0 .35px 0 #070504)}
 @keyframes artIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 
 @media (prefers-reduced-motion:reduce){
@@ -1664,8 +1675,19 @@ html{scroll-behavior:smooth}
 .p-toggle-rail .p-toggle:hover::before,.p-toggle-rail .p-toggle:focus-visible::before{
   border-color:var(--gold);background:#282018;
 }
+.person.open{
+  --sticky-top:calc(var(--toolbar-height) + env(safe-area-inset-top) + 6px);
+}
 .person.open .p-toggle-rail .p-toggle{
-  position:sticky;top:calc(var(--toolbar-height) + env(safe-area-inset-top) + 6px);
+  position:sticky;top:var(--sticky-top);
+}
+@media (width > 860px){
+  .person.open .portrait{
+    position:sticky;top:calc(var(--sticky-top) + 4px);
+    /* Leave room for the frame and caption on short screens. */
+    max-width:max(150px,calc((100dvh - var(--sticky-top) - 48px) * .8));
+    justify-self:center;width:100%;
+  }
 }
 .person:not(.open) .p-toggle-rail .p-toggle{position:relative}
 .person.open .card-body{padding-inline-end:48px}
@@ -3514,42 +3536,52 @@ a.desk-result-card:hover{border-color:rgba(201,168,106,.45);background:rgba(201,
     <div id="desk-metals" class="desk-metals"></div>
   </section>
   <div class="g-tools">
-    <div class="searchbox" style="max-width:360px">
+    <div class="searchbox">
       <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5" stroke="#c9a86a" stroke-width="1.2"/><path d="M10.6 10.6 14.5 14.5" stroke="#c9a86a" stroke-width="1.2"/></svg>
       <input id="gsearch" type="search" placeholder="Search the glossary…" aria-label="Search glossary" autocomplete="off">
     </div>
-    <div class="chips" id="gcats"><button class="chip" data-gcat="all" aria-pressed="true">All</button><button class="chip" data-gcat="places" aria-pressed="false">Places</button><button class="chip" data-gcat="peoples" aria-pressed="false">Peoples</button><button class="chip" data-gcat="houses" aria-pressed="false">Noble Houses</button><button class="chip" data-gcat="orgs" aria-pressed="false">Organizations</button><button class="chip" data-gcat="allomancy" aria-pressed="false">Allomancy</button><button class="chip" data-gcat="metals" aria-pressed="false">Metals</button><button class="chip" data-gcat="institutions" aria-pressed="false">Institutions &amp; Terms</button></div>
+    <select id="gcats" aria-label="Glossary category">
+      <option value="all">All categories</option>
+      <option value="places">Places</option>
+      <option value="peoples">Peoples</option>
+      <option value="houses">Noble Houses</option>
+      <option value="orgs">Organizations</option>
+      <option value="allomancy">Allomancy</option>
+      <option value="metals">Metals</option>
+      <option value="institutions">Institutions &amp; Terms</option>
+    </select>
+    <button type="button" id="gexpand">Expand all</button>
     <span class="count" id="gcount" role="status">67 entries</span>
   </div>
   <div class="g-index">
-<section class="g-group" data-group="places">
-<h3 class="g-group-h"><span>Places</span><em>9</em></h3>
+<details class="g-group" data-group="places" open>
+<summary class="g-group-h"><span>Places</span><em>9</em></summary>
 <div class="g-terms"><button class="g-item" type="button" data-g="luthadel" data-gcat="places" data-search="Luthadel The capital of the Final Empire and its largest city, built in the Central Dominance around the Lord Ruler’s palace. Luthadel is a city of ashfalls, mists, and rigid class separation: noble keeps above, skaa slums below, and the Steel Ministry watching both. Almost the entire novel takes place within its walls or in the lands immediately around them. Places The Final Empire Central Dominance Kredik Shaw Steel Ministry Skaa">Luthadel</button><button class="g-item" type="button" data-g="final-empire" data-gcat="places" data-search="The Final Empire The empire ruled by the Lord Ruler for a thousand years, covering the known world and divided into Dominances. Its sky is red, its land falls under constant ash, and its society is fixed into three tiers — the Lord Ruler, the nobility, and the skaa. The name is a claim as much as a description: this is meant to be the last empire there will ever be. Places The Lord Ruler Luthadel Dominance Skaa Nobility Steel Ministry">The Final Empire</button><button class="g-item" type="button" data-g="terris" data-gcat="places" data-search="Terris The mountainous homeland of the Terrismen, conquered by the Lord Ruler long before the novel begins. Its people were broken as a nation and dispersed into service, and its hereditary rulers became stewards. Terris is present in the story mostly as an absence — a culture survived through memory rather than territory. Places Terrismen Keeper">Terris</button><button class="g-item" type="button" data-g="pits-of-hathsin" data-gcat="places" data-search="Pits of Hathsin A network of prison mines where atium is harvested, and the empire’s most feared place of punishment. Prisoners are worked until they die, and the Pits are where Kelsier earned the name the Survivor of Hathsin. The place is spoken of with a dread that tells you everything about how the Final Empire treats the people it no longer needs. Places Atium Survivor of Hathsin">Pits of Hathsin</button><button class="g-item" type="button" data-g="fellise" data-gcat="places" data-search="Fellise A country town near Luthadel where Lord Renoux’s estate is established. It gives the crew a respectable base outside the capital’s scrutiny — close enough to reach the city, far enough to keep their arrangement private. Places Luthadel">Fellise</button><button class="g-item" type="button" data-g="kredik-shaw" data-gcat="places" data-search="Kredik Shaw The Lord Ruler’s palace in Luthadel: a vast, spired construction of dark stone that dominates the city’s skyline. It is the physical centre of the empire’s power, visible from almost everywhere and approachable by almost no one. Places Luthadel The Lord Ruler">Kredik Shaw</button><button class="g-item" type="button" data-g="central-dominance" data-gcat="places" data-search="Central Dominance The administrative region of the Final Empire that contains Luthadel and the lands around it. The empire is divided into Dominances for governance, and the Central Dominance is the one that matters most — it holds the capital, the palace, and the Ministry’s heart. Places Dominance Luthadel The Final Empire">Central Dominance</button><button class="g-item" type="button" data-g="ashmounts" data-gcat="places" data-search="Ashmounts The volcanic peaks that fill the sky with ash, making the world of the Final Empire a place of red light and constant fall. They are simply part of the landscape to everyone born there — a detail that quietly signals how thoroughly the world has been shaped by the Lord Ruler’s reign. Places The Final Empire Ashfall">Ashmounts</button><button class="g-item" type="button" data-g="ashfall" data-gcat="places" data-search="Ashfall The constant drift of ash from the ashmounts that coats the Final Empire’s cities, fields, and people. Life in the empire is organised around it: skaa labour in it, nobles keep it out of their houses, and the nobility’s ability to stay clean is itself a display of rank. Places Ashmounts Skaa Nobility">Ashfall</button></div>
-</section>
-<section class="g-group" data-group="peoples">
-<h3 class="g-group-h"><span>Peoples</span><em>8</em></h3>
+</details>
+<details class="g-group" data-group="peoples">
+<summary class="g-group-h"><span>Peoples</span><em>8</em></summary>
 <div class="g-terms"><button class="g-item" type="button" data-g="skaa" data-gcat="peoples" data-search="Skaa The labouring class of the Final Empire — the vast majority of the population, descended from peoples conquered long ago and legally bound to noble service. Skaa are taught that they are inferior, dangerous, and lucky to be governed, and a thousand years of that teaching has shaped how they survive. The novel is, in large part, about what happens when that belief is broken. Peoples Nobility The Final Empire Skaa Rebellion Plantation Half-skaa">Skaa</button><button class="g-item" type="button" data-g="half-skaa" data-gcat="peoples" data-search="Half-skaa A person of mixed noble and skaa descent. Noble blood is supposed to stay separate, but it does not, and the offspring of those unions occupy an unstable place in a society obsessed with bloodline. Being half-skaa is a secret to keep, not an identity to claim. Peoples Skaa Nobility">Half-skaa</button><button class="g-item" type="button" data-g="nobility" data-gcat="peoples" data-search="Nobility The aristocratic class of the Final Empire, organised into Great Houses and licensed by the Lord Ruler to hold land, wealth, and power over skaa. Nobles are raised on privilege and competition: their society is a permanent contest of alliances, marriages, and slights. The novel treats them as individuals and as a class, and the two portraits are equally damning. Peoples Great Houses Skaa Luthadel Noble Balls">Nobility</button><button class="g-item" type="button" data-g="steward" data-gcat="peoples" data-search="Steward A Terrisman servant attached to a noble house — educated, trusted with households and accounts, and expected to be nearly invisible while doing it. The role is one of the empire’s quieter cruelties: a conquered people trained into indispensable service, their learning permitted because it makes them more useful. Sazed serves as a steward, which shapes both the access he has and the condescension he endures. Peoples Terrismen Terris Nobility">Steward</button><button class="g-item" type="button" data-g="terrismen" data-gcat="peoples" data-search="Terrismen The people of Terris: a conquered nation whose survivors were dispersed into service across the empire, often as stewards and servants. They are known for their memory, their learning, and their quiet dignity, and their history is one of the things the empire has worked hardest to erase. Peoples Terris Keeper">Terrismen</button><button class="g-item" type="button" data-g="kandra" data-gcat="peoples" data-search="Kandra A rare and secretive people able to change their shape, bound in service to the empire through Contracts. They are spoken of with suspicion and fascination, and their abilities make them the subject of rumour rather than ordinary knowledge. The novel keeps them at the edge of things — present, powerful, and not fully explained. Peoples Contract Mistwraith">Kandra</button><button class="g-item" type="button" data-g="mistwraith" data-gcat="peoples" data-search="Mistwraith Creatures said to haunt the mists outside the cities, spoken of in the same breath as the night itself. They belong to the empire’s folklore as much as its biology, and the mists are dangerous partly because of what people believe moves in them. Peoples Kandra The Mists Ashfall">Mistwraith</button><button class="g-item" type="button" data-g="mist" data-gcat="peoples" data-search="The Mists The nightly fog that covers the Final Empire, thick enough to hide a person and feared by those who must travel in it. Mist is atmospheric and practical at once: it hides Mistborn in the air, makes the streets unfamiliar, and gives the novel its signature image of a world half-erased. Peoples Mistcloak Mistwraith Luthadel">The Mists</button></div>
-</section>
-<section class="g-group" data-group="houses">
-<h3 class="g-group-h"><span>Noble Houses</span><em>5</em></h3>
+</details>
+<details class="g-group" data-group="houses">
+<summary class="g-group-h"><span>Noble Houses</span><em>5</em></summary>
 <div class="g-terms"><button class="g-item" type="button" data-g="great-houses" data-gcat="houses" data-search="Great Houses The most powerful noble families of the Final Empire, each controlling land, wealth, and the loyalty of lesser houses. They compete endlessly for the Lord Ruler’s favour and for advantage over one another, and their rivalries are the closest thing the empire has to politics. House Venture is one of the greatest; Elariel, Lekal, and Tekiel are others. Noble Houses House Venture House Elariel House Lekal House Tekiel Nobility">Great Houses</button><button class="g-item" type="button" data-g="house-venture" data-gcat="houses" data-search="House Venture One of Luthadel’s most powerful Great Houses, headed by Straff Venture and heir to his son Elend. Venture wealth and influence run through the novel’s politics, and the house’s internal dynamics — a ruthless father and a bookish son — mirror the empire’s larger arguments about power. Noble Houses Great Houses">House Venture</button><button class="g-item" type="button" data-g="house-elariel" data-gcat="houses" data-search="House Elariel A proud and ambitious Great House, represented at court by Shan Elariel and connected through cousins and clients across Luthadel’s nobility. Elariel plays the social game with particular skill, which makes it both a rival and a model of how noble power actually works. Noble Houses Great Houses">House Elariel</button><button class="g-item" type="button" data-g="house-lekal" data-gcat="houses" data-search="House Lekal One of the Great Houses of Luthadel, and the house of Elend’s friend Jastes Lekal. Its rivalry with House Venture is dynastic rather than personal — the kind of competition that lets young nobles be friends while their houses manoeuvre. Noble Houses Great Houses">House Lekal</button><button class="g-item" type="button" data-g="house-tekiel" data-gcat="houses" data-search="House Tekiel A Great House active in Luthadel’s factional politics, with allies and clients among the court nobility. Tekiel’s manoeuvring is part of the constant background contest that the crew intends to exploit. Noble Houses Great Houses">House Tekiel</button></div>
-</section>
-<section class="g-group" data-group="orgs">
-<h3 class="g-group-h"><span>Organizations</span><em>7</em></h3>
+</details>
+<details class="g-group" data-group="orgs">
+<summary class="g-group-h"><span>Organizations</span><em>7</em></summary>
 <div class="g-terms"><button class="g-item" type="button" data-g="steel-ministry" data-gcat="orgs" data-search="Steel Ministry The empire’s civil and religious bureaucracy, responsible for enforcing the Lord Ruler’s law, doctrine, and contracts. It is divided into Cantons, staffed by obligators and prelans, and backed by Steel Inquisitors. Almost every official act in the Final Empire passes through Ministry hands, which makes it both the empire’s government and its church. Organizations Canton Obligator Prelan Steel Inquisitor The Lord Ruler">Steel Ministry</button><button class="g-item" type="button" data-g="canton" data-gcat="orgs" data-search="Canton An administrative division of the Steel Ministry, each responsible for a sphere of the empire’s business — finance, orthodoxy, inquisition, and more. Each Canton is led by a High Prelan and staffed by prelans and obligators, giving the Ministry a structure as complex as any government. Organizations Steel Ministry High Prelan Canton of Orthodoxy Canton of Finance">Canton</button><button class="g-item" type="button" data-g="canton-orthodoxy" data-gcat="orgs" data-search="Canton of Orthodoxy The Ministry’s doctrinal Canton, responsible for enforcing right belief and rooting out heresy. Its High Prelan, Tevidian, is one of the most powerful officials in the empire — a reminder that in the Final Empire, theology is an instrument of state. Organizations Canton High Prelan Steel Ministry">Canton of Orthodoxy</button><button class="g-item" type="button" data-g="canton-finance" data-gcat="orgs" data-search="Canton of Finance The Ministry’s Canton for money, contracts, and taxation. Its prelans witness and enforce the obligations that bind the empire’s economy, which makes them both rich and a natural target for confidence tricks. Organizations Canton Contract Steel Ministry">Canton of Finance</button><button class="g-item" type="button" data-g="skaa-rebellion" data-gcat="orgs" data-search="Skaa Rebellion The underground movement working to overthrow the Lord Ruler, scattered, under-equipped, and sustained mostly by conviction. Yeden leads its Luthadel faction, Marsh works within it quietly, and its army of skaa recruits is the crew’s ostensible purpose. The rebellion’s existence is itself a heresy: it assumes the empire can end. Organizations Skaa">Skaa Rebellion</button><button class="g-item" type="button" data-g="kelsier-crew" data-gcat="orgs" data-search="Kelsier’s Crew The specialist team Kelsier assembles for his plan: a Soother, a Thug, a Smoker, a Tineye, a scholar, a logistician, and a Mistborn. Each member brings a specific Allomantic or practical skill, and the crew’s strength is its division of labour. It is also, deliberately, a group of people who have each lost something to the empire. Organizations ">Kelsier’s Crew</button><button class="g-item" type="button" data-g="luthadel-garrison" data-gcat="orgs" data-search="Luthadel Garrison The city’s standing military force, garrisoned in the capital and answerable to the Lord Ruler’s command. It is large, well-equipped, and utterly unused to defeat — an assumption the novel quietly places weight on. Organizations Luthadel">Luthadel Garrison</button></div>
-</section>
-<section class="g-group" data-group="allomancy">
-<h3 class="g-group-h"><span>Allomancy</span><em>15</em></h3>
+</details>
+<details class="g-group" data-group="allomancy">
+<summary class="g-group-h"><span>Allomancy</span><em>15</em></summary>
 <div class="g-terms"><button class="g-item" type="button" data-g="allomancy" data-gcat="allomancy" data-search="Allomancy The magic of the Final Empire: the ability to burn metals for supernatural effects. Allomancy is hereditary, appears in both nobles and skaa, and is divided into Mistings (one metal) and Mistborn (all of them). Every effect in the novel’s action scenes comes from this system, and its rules are precise enough that fights are arguments about physics. Allomancy Allomancer Mistborn Misting Burning Metals Allomantic Metals">Allomancy</button><button class="g-item" type="button" data-g="allomancer" data-gcat="allomancy" data-search="Allomancer Anyone who can burn Allomantic metals. Allomancers are born, not made, and their abilities are a matter of bloodline — which is why the nobility guard their lineages and why a skaa Allomancer is a dangerous anomaly. Allomancy Allomancy Mistborn Misting Half-skaa">Allomancer</button><button class="g-item" type="button" data-g="mistborn" data-gcat="allomancy" data-search="Mistborn A rare Allomancer who can burn every Allomantic metal, rather than just one. Mistborn are vastly more versatile than Mistings and are treated as legends and weapons in equal measure. Kelsier and Vin are both Mistborn, and both hide it when they can. Allomancy Allomancy Misting">Mistborn</button><button class="g-item" type="button" data-g="misting" data-gcat="allomancy" data-search="Misting An Allomancer who can burn exactly one metal, gaining a single focused ability. Most Allomancers are Mistings, and the crew is built from them: a Soother, a Thug, a Smoker, a Tineye, and a Seeker. Their specialisation is a strength in a team and a limitation alone. Allomancy Allomancy Mistborn Soother Thug Smoker Tineye Seeker">Misting</button><button class="g-item" type="button" data-g="burning" data-gcat="allomancy" data-search="Burning Metals The act of ingesting and consuming a metal to produce an Allomantic effect. Allomancers carry metal vials and burn them internally; running out mid-fight is a real and often fatal problem. The physical supply of metal is the system’s built-in vulnerability. Allomancy Allomancy Allomantic Metals Flaring">Burning Metals</button><button class="g-item" type="button" data-g="snapping" data-gcat="allomancy" data-search="Snapping The traumatic shock that awakens a person’s Allomantic power, usually a severe beating or another brush with death. The potential is inherited, but it stays dormant until something breaks it open, and the process is deliberately induced rather than waited for. It is one of the quiet cruelties the Final Empire takes for granted: a system that turns violence into the price of admission. Allomancy Allomancy Allomancer Mistborn Burning Metals">Snapping</button><button class="g-item" type="button" data-g="flaring" data-gcat="allomancy" data-search="Flaring Burning a metal harder than usual to produce a stronger effect at a faster cost. Flaring is a burst of power and a burst of consumption — a gamble that Allomancers make when a moment matters more than the supply. Allomancy Burning Metals Allomancy">Flaring</button><button class="g-item" type="button" data-g="tineye" data-gcat="allomancy" data-search="Tineye A Misting who burns tin to sharpen all five senses to extraordinary levels. Tineyes see in darkness, hear whispers across rooms, and track by scent — but the same enhancement makes bright light and loud noise painful. Spook and Mare are Tineyes. Allomancy Tin Misting">Tineye</button><button class="g-item" type="button" data-g="thug" data-gcat="allomancy" data-search="Thug A Misting who burns pewter to enhance strength, speed, endurance, and resistance to injury. Thugs are the empire’s shock troops and brawlers, capable of feats well beyond ordinary bodies. Ham is the crew’s Thug. Allomancy Pewter Misting">Thug</button><button class="g-item" type="button" data-g="soother" data-gcat="allomancy" data-search="Soother A Misting who burns brass to dampen nearby emotions, calming or dulling feelings such as fear, anger, or suspicion. Soothing is subtle and deniable — the perfect tool for a courtier. Breeze is a Soother. Allomancy Brass Misting Rioter">Soother</button><button class="g-item" type="button" data-g="rioter" data-gcat="allomancy" data-search="Rioter A Misting who burns zinc to inflame nearby emotions, amplifying feelings until they overwhelm judgement. Rioting is Soothing’s louder twin: where a Soother quiets a room, a Rioter makes it boil. Allomancy Zinc Misting Soother">Rioter</button><button class="g-item" type="button" data-g="smoker" data-gcat="allomancy" data-search="Smoker A Misting who burns copper to create a “coppercloud” that hides Allomantic pulses from Seekers. A Smoker is the reason a crew can use its powers without being detected — invisible, unglamorous, and essential. Clubs is the crew’s Smoker. Allomancy Copper Misting Seeker">Smoker</button><button class="g-item" type="button" data-g="seeker" data-gcat="allomancy" data-search="Seeker A Misting who burns bronze to sense Allomantic pulses — the signature of someone burning a metal nearby. Seekers are the Ministry’s detection system, which makes them both invaluable and dangerous. Marsh is a Seeker. Allomancy Bronze Misting Smoker">Seeker</button><button class="g-item" type="button" data-g="coinshot" data-gcat="allomancy" data-search="Coinshot A Misting who burns steel to push on metal, firing coins, nails, or anything metallic as projectiles. Coinshots are the empire’s ranged specialists, and their trick of launching a handful of coins is one of the novel’s signature images. Allomancy Steel Misting Lurcher">Coinshot</button><button class="g-item" type="button" data-g="lurcher" data-gcat="allomancy" data-search="Lurcher A Misting who burns iron to pull on metal, yanking objects — or themselves — toward a source. Lurchers are the mirror of Coinshots: where one pushes, the other pulls. Allomancy Iron Misting Coinshot">Lurcher</button></div>
-</section>
-<section class="g-group" data-group="metals">
-<h3 class="g-group-h"><span>Metals</span><em>10</em></h3>
+</details>
+<details class="g-group" data-group="metals">
+<summary class="g-group-h"><span>Metals</span><em>10</em></summary>
 <div class="g-terms"><button class="g-item" type="button" data-g="metals-overview" data-gcat="metals" data-search="Allomantic Metals The metals that fuel Allomancy, each paired with a specific effect: steel and iron for pushing and pulling metal, pewter and tin for body and senses, brass and zinc for emotions, copper and bronze for hiding and sensing Allomancy, and atium for something far stranger. The system is exact, and knowing which metal an opponent burns is often the difference between winning and dying. Metals Allomancy Steel Iron Pewter Tin Brass Zinc Copper Bronze Atium">Allomantic Metals</button><button class="g-item" type="button" data-g="steel" data-gcat="metals" data-search="Steel An Allomantic metal that lets a Coinshot push outward on nearby metal. Steel is the most visibly dramatic metal in the book — coins become bullets, and a Mistborn can use it to launch themselves through the air. Metals Coinshot Iron Allomantic Metals">Steel</button><button class="g-item" type="button" data-g="iron" data-gcat="metals" data-search="Iron An Allomantic metal that lets a Lurcher pull inward on nearby metal. Iron is steel’s counterpart: the same physical relationship, reversed. Metals Lurcher Steel Allomantic Metals">Iron</button><button class="g-item" type="button" data-g="pewter" data-gcat="metals" data-search="Pewter An Allomantic metal that enhances physical strength, speed, and durability. A Thug on pewter can shatter wood and shrug off blows that would kill an ordinary person. Metals Thug Tin Allomantic Metals">Pewter</button><button class="g-item" type="button" data-g="tin" data-gcat="metals" data-search="Tin An Allomantic metal that enhances the five senses. Tin makes a Tineye an unmatched scout — and makes a noisy, bright world physically painful. Metals Tineye Pewter Allomantic Metals">Tin</button><button class="g-item" type="button" data-g="brass" data-gcat="metals" data-search="Brass An Allomantic metal that soothes emotions. Brass is the quiet metal: it does not create feeling so much as remove it, which makes it ideal for manipulation that nobody can prove. Metals Soother Zinc Allomantic Metals">Brass</button><button class="g-item" type="button" data-g="zinc" data-gcat="metals" data-search="Zinc An Allomantic metal that riots emotions, heightening whatever is already there. Zinc turns a nervous crowd into a panicked one, which is why Rioters are feared in ways Soothers are not. Metals Rioter Brass Allomantic Metals">Zinc</button><button class="g-item" type="button" data-g="copper" data-gcat="metals" data-search="Copper An Allomantic metal that hides Allomantic pulses, shielding a Smoker’s companions from detection. Copper is defensive and invisible — the metal that keeps a conspiracy alive. Metals Smoker Bronze Allomantic Metals">Copper</button><button class="g-item" type="button" data-g="bronze" data-gcat="metals" data-search="Bronze An Allomantic metal that lets a Seeker sense Allomantic pulses nearby. Bronze is how the Ministry knows an Allomancer is in the room, and how the crew knows one is hunting them. Metals Seeker Copper Allomantic Metals">Bronze</button><button class="g-item" type="button" data-g="atium" data-gcat="metals" data-search="Atium The rarest and most valuable Allomantic metal, harvested from the Pits of Hathsin. Burning atium grants a brief, decisive edge in combat by revealing what others are about to do. Its scarcity is political as much as economic — atium is wealth, power, and a reason for empires to keep prisons. Metals Pits of Hathsin Allomantic Metals Allomancy">Atium</button></div>
-</section>
-<section class="g-group" data-group="institutions">
-<h3 class="g-group-h"><span>Institutions &amp; Terms</span><em>13</em></h3>
+</details>
+<details class="g-group" data-group="institutions">
+<summary class="g-group-h"><span>Institutions &amp; Terms</span><em>13</em></summary>
 <div class="g-terms"><button class="g-item" type="button" data-g="obligator" data-gcat="institutions" data-search="Obligator A Ministry official licensed to witness contracts and bind them in the Lord Ruler’s name. Obligators are the empire’s notaries, auditors, and bureaucrats, and their tattoos mark their Canton and rank. In a society where everything is a contract, they are everywhere. Institutions &amp; Terms Steel Ministry Prelan Contract Canton">Obligator</button><button class="g-item" type="button" data-g="prelan" data-gcat="institutions" data-search="Prelan A ranked official of the Steel Ministry, senior to an ordinary obligator and responsible for administering a Canton’s business. Prelans are the empire’s middle management — powerful, comfortable, and utterly certain of their place. Institutions &amp; Terms Obligator High Prelan Steel Ministry">Prelan</button><button class="g-item" type="button" data-g="high-prelan" data-gcat="institutions" data-search="High Prelan The head of a Canton of the Steel Ministry, and one of the most powerful officials in the Final Empire. A High Prelan answers only to the Lord Ruler, which makes the office both a peak of ambition and a very exposed place to stand. Institutions &amp; Terms Prelan Canton Steel Ministry">High Prelan</button><button class="g-item" type="button" data-g="steel-inquisitor" data-gcat="institutions" data-search="Steel Inquisitor The Ministry’s most feared enforcers: towering figures with metal spikes driven through their eye sockets, possessed of Allomantic abilities beyond ordinary Allomancers. They answer directly to the Lord Ruler and serve as the empire’s unmistakable threat. The novel lets their strangeness stand without explanation, and that is the point. Institutions &amp; Terms Steel Ministry The Lord Ruler Canton">Steel Inquisitor</button><button class="g-item" type="button" data-g="contract" data-gcat="institutions" data-search="Contract A binding agreement witnessed by an obligator and enforced by the empire — the basic unit of law and commerce in the Final Empire. Contracts govern property, service, and even the terms on which certain non-human servants are bound. In this world, to be outside a contract is to be outside protection. Institutions &amp; Terms Obligator Steel Ministry Kandra">Contract</button><button class="g-item" type="button" data-g="keeper" data-gcat="institutions" data-search="Keeper A Terris scholar sworn to memorise and preserve knowledge — religions, histories, languages — that the empire has tried to destroy. Keepers carry their libraries in their minds, which makes them living archives and, if discovered, heretics. Sazed is a Keeper. Institutions &amp; Terms Terris Terrismen Forgotten Religions">Keeper</button><button class="g-item" type="button" data-g="dominance" data-gcat="institutions" data-search="Dominance An administrative region of the Final Empire, governed on the Lord Ruler’s behalf and divided into smaller districts. The Dominances are how a continent-sized empire is actually run, and the word is a fair description of what they are for. Institutions &amp; Terms The Final Empire Central Dominance Steel Ministry">Dominance</button><button class="g-item" type="button" data-g="mistcloak" data-gcat="institutions" data-search="Mistcloak The signature garment of a Mistborn: a cloak of hundreds of long ribbon-like strips sewn at the shoulders, which flare and trail when its wearer leaps through the mists. It is practical, theatrical, and instantly recognisable — the visual signature of the novel’s magic. Institutions &amp; Terms Mistborn The Mists">Mistcloak</button><button class="g-item" type="button" data-g="survivor-of-hathsin" data-gcat="institutions" data-search="Survivor of Hathsin The name Kelsier earned by surviving the Pits of Hathsin, and the title he turns into a rallying cry. In a world where the empire claims nothing can change, a man who came back from the Pits is a walking argument otherwise. Institutions &amp; Terms Pits of Hathsin Skaa Rebellion">Survivor of Hathsin</button><button class="g-item" type="button" data-g="plantation" data-gcat="institutions" data-search="Plantation A noble-owned agricultural estate worked by skaa labourers, common in the countryside outside the great cities. Plantations are where the empire’s economy is grown and where its cruelty is most ordinary — a lord, a taskmaster, and a great many people with no recourse. Institutions &amp; Terms Skaa Nobility">Plantation</button><button class="g-item" type="button" data-g="ball" data-gcat="institutions" data-search="Noble Balls The great social gatherings of Luthadel’s nobility, where marriages, alliances, and reputations are negotiated under the cover of dancing. A ball is the empire’s politics in its most civilised costume, and the novel uses them as its primary stage for intrigue. Institutions &amp; Terms Nobility Great Houses Luthadel">Noble Balls</button><button class="g-item" type="button" data-g="religion" data-gcat="institutions" data-search="Forgotten Religions The faiths the Lord Ruler suppressed and the Keepers preserved, each a complete system of belief that once explained the world differently. Their survival in memory is a quiet act of resistance — proof that the Final Empire is not the only way the world has ever been understood. Institutions &amp; Terms Keeper Terris">Forgotten Religions</button><button class="g-item" type="button" data-g="lord-ruler-g" data-gcat="institutions" data-search="The Lord Ruler The immortal sovereign of the Final Empire, worshipped as a god and obeyed without question for a thousand years. He is the source of every law, every contract, and every fear in the novel — and the one assumption nobody in the empire has been able to test. Institutions &amp; Terms The Final Empire Steel Ministry Steel Inquisitor Kredik Shaw">The Lord Ruler</button></div>
-</section>
+</details>
   </div>
   <p class="empty" id="gempty">No glossary entries match that search.</p>
 </section>
@@ -3688,7 +3720,11 @@ a.desk-result-card:hover{border-color:rgba(201,168,106,.45);background:rgba(201,
 <div class="modal-wrap" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-hidden="true">
   <div class="backdrop"></div>
   <div class="modal" tabindex="-1">
-    <button class="m-close" type="button" aria-label="Close">&times;</button>
+    <button class="m-close" type="button" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M4.5 4.5l11 11m0-11-11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
     <div class="m-grip" aria-hidden="true"></div>
     <div class="m-art" id="m-art" aria-hidden="true"></div>
     <div class="m-cat" id="m-cat"></div>
@@ -3833,14 +3869,30 @@ a.desk-result-card:hover{border-color:rgba(201,168,106,.45);background:rgba(201,
 
   /* ---------------- glossary search + category filter ---------------- */
   var gSearch = $("#gsearch");
-  var gChips = $$("#gcats [data-gcat]");
+  var gCategory = $("#gcats");
+  var groups = $$(".g-group");
+  var expand = $("#gexpand");
+  var browsing;
+  function syncExpand() {
+    var visible = groups.filter(group => !group.hidden);
+    expand.hidden = visible.length < 2;
+    expand.textContent = visible.every(group => group.open) ? "Collapse all" : "Expand all";
+  }
+  groups.forEach(group => group.addEventListener("toggle", syncExpand));
+  expand.addEventListener("click", function () {
+    var open = groups.some(group => !group.hidden && !group.open);
+    groups.forEach(group => { if (!group.hidden) group.open = open; });
+  });
   var gItems = $$(".g-item");
   var gEmpty = $("#gempty");
   var gCount = $("#gcount");
-  var gActive = "all";
+  var filtering = false;
 
   function gApply() {
     var words = searchWords(gSearch ? gSearch.value : "");
+    var gActive = gCategory.value;
+    var filtered = words.length > 0 || gActive !== "all";
+    if (filtered && !filtering) browsing = new Set(groups.filter(group => group.open));
     var n = 0;
     gItems.forEach(function (item) {
       var searchable = item.classList.contains("sealed")
@@ -3851,22 +3903,20 @@ a.desk-result-card:hover{border-color:rgba(201,168,106,.45);background:rgba(201,
       item.style.display = show ? "" : "none";
       if (show) n++;
     });
-    $$(".g-group").forEach(function (grp) {
-      var any = false;
-      grp.querySelectorAll(".g-item").forEach(function (el) { if (el.style.display !== "none") any = true; });
-      grp.style.display = any ? "" : "none";
+    groups.forEach(function (group) {
+      var count = Array.from(group.querySelectorAll(".g-item")).filter(item => item.style.display !== "none").length;
+      group.hidden = !count;
+      group.querySelector("em").textContent = count;
+      if (filtered) group.open = !!count;
+      else if (filtering) group.open = browsing.has(group);
     });
+    filtering = filtered;
+    syncExpand();
     if (gEmpty) gEmpty.style.display = n ? "none" : "block";
     if (gCount) gCount.textContent = n + (n === 1 ? " entry" : " entries");
   }
   if (gSearch) gSearch.addEventListener("input", gApply);
-  gChips.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      gActive = btn.dataset.gcat;
-      gChips.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-      gApply();
-    });
-  });
+  gCategory.addEventListener("change", gApply);
 
   /* ---------------- term modal ---------------- */
   var wrap = $("#modal");
@@ -3921,6 +3971,13 @@ a.desk-result-card:hover{border-color:rgba(201,168,106,.45);background:rgba(201,
     wrap.classList.add("on");
     wrap.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    // Measure after the dialog is visible. Glyphs occupy different parts of the 24-unit grid.
+    var glyph = wrap.querySelector(".art-mark");
+    if (glyph) {
+      var bounds = glyph.getBBox();
+      glyph.setAttribute("transform", "translate(58 48) scale(2.25) translate(" +
+        -(bounds.x + bounds.width / 2) + " " + -(bounds.y + bounds.height / 2) + ")");
+    }
     panel.scrollTop = 0;
     panel.focus({ preventScroll: true });
   }
@@ -4429,12 +4486,30 @@ a.desk-result-card:hover{border-color:rgba(201,168,106,.45);background:rgba(201,
     var mark = G[key] || G.star;
     if (framed) {
       svg.innerHTML =
-        '<path class="art-surface" d="M43 5h30l23 20v46L73 91H43L20 71V25Z"/>' +
-        '<path class="art-engraving" d="M46 10h24l21 18v40L70 86H46L25 68V28Zm-9 8h42m-42 60h42M20 48H4m92 0h16"/>' +
-        '<circle class="art-ring" cx="58" cy="48" r="33"/>' +
-        '<circle class="art-engraving" cx="58" cy="48" r="33" stroke-dasharray="1 4"/>' +
-        '<path class="art-inlay" d="m58 1 4 5-4 5-4-5Zm0 84 4 5-4 5-4-5ZM5 44l4 4-4 4-4-4Zm106 0 4 4-4 4-4-4Z"/>' +
-        '<g class="art-mark" transform="translate(28 18) scale(2.5)">' + mark + '</g>';
+        `<defs>
+          <linearGradient id="sealBrass" x2=".28" y2="1">
+            <stop stop-color="#f8dfa3"/><stop offset=".23" stop-color="#b58a4d"/>
+            <stop offset=".54" stop-color="#67401e"/><stop offset=".8" stop-color="#d8ae6b"/>
+            <stop offset="1" stop-color="#70502c"/>
+          </linearGradient>
+          <linearGradient id="sealRelief" gradientUnits="userSpaceOnUse" x1="6" y1="2" x2="16" y2="22">
+            <stop stop-color="#fff3cd"/><stop offset=".34" stop-color="currentColor"/>
+            <stop offset=".73" stop-color="currentColor"/><stop offset="1" stop-color="#946336"/>
+          </linearGradient>
+          <radialGradient id="sealEnamel" cx=".43" cy=".24" r=".8">
+            <stop stop-color="currentColor" stop-opacity=".18"/><stop offset="1" stop-color="#090705"/>
+          </radialGradient>
+        </defs>
+        <g transform="translate(58 48)" stroke="none">
+          <path fill="url(#sealBrass)" d="M-58 0l19 -1.6v3.2zM58 0L39 -1.6v3.2z"/>
+          <circle r="42" fill="url(#sealBrass)"/>
+          <circle r="40" fill="#17100b"/>
+          <circle r="37.5" stroke="url(#sealBrass)" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="1 2.927"/>
+          <circle r="34.5" fill="url(#sealEnamel)" stroke="url(#sealBrass)" stroke-width=".85"/>
+          <path d="M0 -47L4 -41 0 -35 -4 -41ZM0 47L4 41 0 35 -4 41Z" fill="url(#sealBrass)" stroke="#25170d" stroke-width=".6"/>
+          <path d="M0 -47V-35L-4 -41ZM0 35V47L-4 41Z" fill="#ffe3a3"/>
+        </g>
+        <g class="art-mark" stroke="url(#sealRelief)" transform="translate(58 48) scale(2.25)">` + mark + '</g>';
     } else {
       svg.innerHTML =
         '<path class="g-emblem-field" d="M11 2h10l9 9v10l-9 9H11l-9-9V11Z"/>' +
@@ -4493,7 +4568,7 @@ a.desk-result-card:hover{border-color:rgba(201,168,106,.45);background:rgba(201,
     var box = document.createElement("div");
     box.className = "artifact";
     box.style.setProperty("--tint", tint);
-    box.style.setProperty("--tint-soft", soft(tint, 0.26));
+    box.style.setProperty("--tint-soft", soft(tint, 0.14));
     var svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", "i");
     svg.setAttribute("aria-hidden", "true");
